@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>แบบทดสอบสมรรถนะพยาบาลห้องคลอด 360°</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pri:#1a5f8a;--pri-l:#e8f4fd;--pri-m:#3a89c9;
+  --acc:#0e9e6e;--acc-l:#e6f7f2;
+  --dan:#c0392b;--dan-l:#fdf0ef;
+  --war:#d68910;--war-l:#fef9e7;
+  --pur:#6c3fc5;--pur-l:#f0ebff;
+  --tea:#0891b2;--tea-l:#e0f7fa;
+  --g50:#f8f9fa;--g100:#f0f2f5;--g200:#e4e8ed;
+  --g300:#cdd2d9;--g400:#9aa3af;--g600:#5a6472;--g800:#2d3748;
+  --wh:#fff;
+  --s1:0 1px 4px rgba(0,0,0,.08);--s2:0 4px 16px rgba(0,0,0,.10);--s3:0 8px 32px rgba(0,0,0,.14);
+  --r:10px;--rl:16px;
+  --f:'Sarabun',sans-serif;--fs:'Noto Serif Thai',serif;
+}
+body{font-family:var(--f);background:var(--g100);color:var(--g800);min-height:100vh;font-size:15px;line-height:1.7}
+
+/* LOGIN */
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:9999;background:linear-gradient(135deg,#0d3d5c,#1a5f8a 55%,#0e9e6e)}
+.lbox{background:#fff;border-radius:20px;width:440px;max-width:95vw;box-shadow:var(--s3);overflow:hidden}
+.lhead{padding:26px 32px 16px;text-align:center}
+.llogo{font-size:36px;margin-bottom:8px}
+.ltitle{font-family:var(--fs);font-size:19px;font-weight:700;color:var(--pri);margin-bottom:2px}
+.lsub{font-size:12px;color:var(--g400);line-height:1.5}
+.lbody{padding:4px 32px 26px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.rc{padding:11px 8px;border:2px solid var(--g200);border-radius:10px;cursor:pointer;text-align:center;transition:all .15s;user-select:none}
+.rc:hover{border-color:var(--pri);background:var(--pri-l)}
+.rc.sel{border-color:var(--pri);background:var(--pri-l)}
+.rc .ri{font-size:20px;margin-bottom:3px}
+.rc .rn{font-size:12px;font-weight:600}
+.rc .rd{font-size:10px;color:var(--g400);margin-top:1px}
+.ff{margin-bottom:12px}
+.ff label{display:block;font-size:11px;font-weight:700;color:var(--g600);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.fi{width:100%;font-family:var(--f);font-size:14px;padding:9px 12px;border:1.5px solid var(--g200);border-radius:8px;color:var(--g800);background:#fff;transition:border-color .15s}
+.fi:focus{border-color:var(--pri);outline:none}
+.lbtn{width:100%;font-family:var(--f);font-size:14px;font-weight:600;padding:11px;border-radius:10px;border:none;background:var(--pri);color:#fff;cursor:pointer;transition:background .15s;margin-top:4px}
+.lbtn:hover{background:#154e75}
+.lerr{font-size:12px;color:var(--dan);min-height:16px;margin-top:5px}
+
+/* MODULE CHOOSER (nurse landing) */
+.mod-chooser{max-width:800px;margin:0 auto;padding:24px 16px 60px}
+.mc-title{font-family:var(--fs);font-size:22px;font-weight:700;color:var(--pri);margin-bottom:4px}
+.mc-sub{font-size:13px;color:var(--g400);margin-bottom:24px}
+.mc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mc-card{background:#fff;border-radius:var(--rl);box-shadow:var(--s1);padding:20px;cursor:pointer;border:2px solid transparent;transition:all .2s;position:relative;overflow:hidden}
+.mc-card:hover{border-color:var(--pri-m);box-shadow:var(--s2);transform:translateY(-2px)}
+.mc-card.done{border-color:var(--acc)}
+.mc-card.locked-card{opacity:.5;cursor:not-allowed}
+.mc-card-icon{font-size:32px;margin-bottom:8px}
+.mc-card-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.mc-card-desc{font-size:12px;color:var(--g400);line-height:1.5;margin-bottom:12px}
+.mc-card-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mc-pill{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:600}
+.pill-blue{background:var(--pri-l);color:var(--pri)}
+.pill-green{background:var(--acc-l);color:var(--acc)}
+.pill-orange{background:var(--war-l);color:var(--war)}
+.pill-gray{background:var(--g100);color:var(--g600)}
+.mc-status{position:absolute;top:14px;right:14px;font-size:10px;padding:3px 8px;border-radius:20px;font-weight:700}
+.st-done{background:var(--acc-l);color:var(--acc)}
+.st-wip{background:var(--war-l);color:var(--war)}
+.st-todo{background:var(--g100);color:var(--g400)}
+
+/* HEADER */
+.app-header{background:var(--pri);color:#fff;position:sticky;top:0;z-index:100;box-shadow:var(--s2)}
+.hi{max-width:1100px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:12px}
+.hico{width:38px;height:38px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.htxt h1{font-family:var(--fs);font-size:15px;font-weight:700;line-height:1.3}
+.htxt p{font-size:11px;opacity:.75;margin-top:1px}
+.hrgt{margin-left:auto;display:flex;align-items:center;gap:8px}
+.rbadge{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:700}
+.rb-sup{background:#0e9e6e;color:#fff}
+.rb-nurse{background:rgba(255,255,255,.2);color:#fff}
+.hbtn{font-family:var(--f);font-size:12px;padding:5px 12px;border-radius:7px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;transition:background .15s}
+.hbtn:hover{background:rgba(255,255,255,.15)}
+.hbtn.solid{background:#fff;color:var(--pri);border-color:#fff}
+
+/* SUP LAYOUT */
+.sup-body{max-width:1100px;margin:0 auto;padding:18px 16px 60px;display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:start}
+.sidebar{position:sticky;top:72px}
+.scard{background:#fff;border-radius:var(--rl);box-shadow:var(--s1);overflow:hidden;margin-bottom:12px}
+.stitle{background:var(--g50);border-bottom:1px solid var(--g200);padding:9px 13px;font-size:11px;font-weight:700;color:var(--g600);text-transform:uppercase;letter-spacing:.07em}
+.vtog{display:flex;margin:7px 7px 0;border:1px solid var(--g200);border-radius:8px;overflow:hidden}
+.vbtn{flex:1;padding:7px 0;font-family:var(--f);font-size:11px;border:none;background:#fff;color:var(--g600);cursor:pointer;transition:all .15s;font-weight:500}
+.vbtn.active{background:var(--pri);color:#fff}
+.nlist{padding:5px}
+.nitem{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;cursor:pointer;transition:background .12s;user-select:none}
+.nitem:hover{background:var(--g100)}
+.nitem.active{background:var(--pri-l)}
+.nav-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;background:var(--g200);color:var(--g600)}
+.nitem.active .nav-av{background:var(--pri);color:#fff}
+.nav-av.pass{background:var(--acc);color:#fff}
+.nav-av.fail{background:var(--dan);color:#fff}
+.ninfo{min-width:0;flex:1}
+.nname{font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.npct{font-size:10px;color:var(--g400);margin-top:1px}
+.bsm{font-size:9px;padding:2px 6px;border-radius:10px;font-weight:700}
+.bpass{background:var(--acc-l);color:var(--acc)}
+.bfail{background:var(--dan-l);color:var(--dan)}
+.bpend{background:var(--g100);color:var(--g400)}
+.prog-wrap{padding:10px 13px;border-top:1px solid var(--g200)}
+.prog-title{font-size:10px;font-weight:700;color:var(--g400);text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px}
+.prog-row{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.prog-lbl{font-size:9px;color:var(--g600);width:55px;flex-shrink:0}
+.prog-bar{flex:1;height:5px;border-radius:3px;background:var(--g200);overflow:hidden}
+.prog-fill{height:100%;border-radius:3px}
+.prog-val{font-size:9px;font-weight:700;width:28px;text-align:right}
+
+/* EXAM PAGE */
+.exam-wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px}
+.exam-wrap.sup-mode{max-width:100%}
+
+/* progress steps */
+.steps-bar{display:flex;gap:0;margin-bottom:20px;background:#fff;border-radius:var(--rl);box-shadow:var(--s1);overflow:hidden}
+.step{flex:1;padding:10px 12px;text-align:center;font-size:11px;font-weight:600;color:var(--g400);border-right:1px solid var(--g200);cursor:pointer;transition:all .15s;position:relative}
+.step:last-child{border-right:none}
+.step:hover{background:var(--g50)}
+.step.active{background:var(--pri-l);color:var(--pri)}
+.step.completed{background:var(--acc-l);color:var(--acc)}
+.step.partial{background:var(--war-l);color:var(--war)}
+.step-icon{font-size:16px;margin-bottom:2px}
+.step-pct{font-size:9px;margin-top:1px}
+
+/* exam header card */
+.ehcard{background:#fff;border-radius:var(--rl);box-shadow:var(--s1);padding:16px 20px;margin-bottom:14px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.eh-info{flex:1;min-width:150px}
+.eh-name{font-family:var(--fs);font-size:17px;font-weight:700;color:var(--pri)}
+.eh-sub{font-size:11px;color:var(--g400);margin-top:2px}
+.eh-stats{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.estat{text-align:center}
+.estat-v{font-size:22px;font-weight:700;color:var(--g800);line-height:1}
+.estat-l{font-size:10px;color:var(--g400);margin-top:2px;white-space:nowrap}
+.ring-w{position:relative;width:52px;height:52px;flex-shrink:0}
+.ring-w svg{transform:rotate(-90deg)}
+.ring-c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--g800)}
+.rpill{display:inline-flex;align-items:center;gap:4px;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600}
+.rpill.pass{background:var(--acc-l);color:var(--acc)}
+.rpill.fail{background:var(--dan-l);color:var(--dan)}
+.rpill.pending{background:var(--g100);color:var(--g400)}
+
+/* question section */
+.qsec{background:#fff;border-radius:var(--rl);box-shadow:var(--s1);overflow:hidden;margin-bottom:14px}
+.qsec-head{display:flex;align-items:center;gap:9px;padding:12px 18px;border-bottom:1px solid var(--g200);background:var(--g50)}
+.qsec-icon{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.qsec-title{font-size:13px;font-weight:600;flex:1}
+.qsec-badge{font-size:11px;padding:2px 9px;border-radius:20px;background:var(--pri-l);color:var(--pri);font-weight:700;white-space:nowrap}
+
+.case-box{background:#fffbf0;border:1px solid #f0e0a0;border-radius:9px;padding:10px 14px;margin:10px 18px}
+.case-lbl{font-size:10px;font-weight:700;color:var(--war);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.case-txt{font-size:12px;color:var(--g800);line-height:1.7}
+
+/* MCQ */
+.q-item{padding:13px 18px;border-bottom:1px solid var(--g100)}
+.q-item:last-child{border-bottom:none}
+.q-type-badge{font-size:9px;padding:2px 7px;border-radius:8px;font-weight:700;margin-bottom:6px;display:inline-block}
+.qtb-mcq{background:#e8f0fe;color:#3c4db5}
+.qtb-sa{background:#fce7f3;color:#9c1e5e}
+.q-num-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.q-num{width:22px;height:22px;border-radius:6px;background:var(--pri);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.q-text{font-size:13px;font-weight:500;line-height:1.6;flex:1}
+.q-opts{display:grid;gap:6px;padding-left:32px}
+.opt{display:flex;align-items:flex-start;gap:8px;padding:8px 11px;border:1.5px solid var(--g200);border-radius:9px;cursor:pointer;transition:all .15s;user-select:none}
+.opt:hover:not(.dis){border-color:var(--pri-m);background:var(--pri-l)}
+.opt.sel{border-color:var(--pri);background:var(--pri-l)}
+.opt.correct{border-color:var(--acc)!important;background:var(--acc-l)!important}
+.opt.wrong{border-color:var(--dan)!important;background:var(--dan-l)!important}
+.opt.show-ans{border-color:var(--acc)!important;background:#f0fff8!important}
+.opt.dis{cursor:default}
+.opt-k{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--g300);background:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--g600);flex-shrink:0;transition:all .15s}
+.opt.sel .opt-k{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt.correct .opt-k,.opt.show-ans .opt-k{background:var(--acc);border-color:var(--acc);color:#fff}
+.opt.wrong .opt-k{background:var(--dan);border-color:var(--dan);color:#fff}
+.opt-txt{font-size:12px;line-height:1.5;flex:1;padding-top:1px}
+.expl{font-size:11px;padding:7px 11px;background:var(--g50);border-radius:7px;color:var(--g600);margin-top:5px;margin-left:30px;border-left:3px solid var(--acc);line-height:1.6;display:none}
+.expl.show{display:block}
+
+/* SHORT ANSWER */
+.sa-wrap{padding-left:32px;margin-top:8px}
+.sa-textarea{width:100%;font-family:var(--f);font-size:13px;padding:10px 12px;border:1.5px solid var(--g200);border-radius:8px;resize:vertical;min-height:80px;color:var(--g800);line-height:1.6;transition:border-color .15s}
+.sa-textarea:focus{border-color:var(--pri);outline:none}
+.sa-textarea:disabled{background:var(--g50);color:var(--g600);cursor:not-allowed}
+.sa-hint{font-size:11px;color:var(--g400);margin-top:4px;line-height:1.5}
+.sa-submitted-wrap{margin-top:8px;padding-left:32px}
+.sa-answer-box{background:var(--g50);border-radius:8px;padding:10px 13px;border-left:3px solid var(--g300);font-size:12px;color:var(--g800);line-height:1.7;white-space:pre-wrap}
+.sa-model-box{background:#f0fff8;border-radius:8px;padding:10px 13px;border-left:3px solid var(--acc);font-size:11px;color:var(--g600);line-height:1.7;margin-top:6px}
+.sa-model-lbl{font-size:10px;font-weight:700;color:var(--acc);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+
+/* supervisor score for short answer */
+.sup-score-wrap{margin-top:8px;padding-left:32px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sup-score-label{font-size:12px;font-weight:600;color:var(--g800);flex-shrink:0}
+.sup-score-btns{display:flex;gap:4px;flex-wrap:wrap}
+.ssb{font-family:var(--f);font-size:12px;padding:5px 12px;border-radius:8px;border:1.5px solid var(--g200);background:#fff;color:var(--g800);cursor:pointer;font-weight:600;transition:all .15s;white-space:nowrap}
+.ssb:hover{border-color:var(--pri);color:var(--pri)}
+.ssb.active{background:var(--pri);border-color:var(--pri);color:#fff}
+.sup-score-note{font-size:11px;color:var(--g400);width:100%;margin-top:4px}
+
+/* LOCK BANNER for nurse after submit */
+.lock-banner{background:var(--acc-l);border:1.5px solid var(--acc);border-radius:10px;padding:10px 16px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--acc);font-weight:600}
+.score-blur{display:inline-block;background:var(--g200);color:transparent;border-radius:6px;padding:1px 16px;font-weight:700;filter:blur(5px);user-select:none}
+
+/* SUBMIT CARD */
+.sub-card{background:#fff;border-radius:var(--rl);box-shadow:var(--s1);padding:14px 18px;margin-bottom:14px}
+.sub-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sub-info{font-size:12px;color:var(--g600)}
+.sbtn{font-family:var(--f);font-size:13px;padding:8px 18px;border-radius:9px;border:1.5px solid var(--g200);background:#fff;color:var(--g800);cursor:pointer;font-weight:600;transition:all .15s}
+.sbtn:hover:not(:disabled){border-color:var(--pri);color:var(--pri)}
+.sbtn:disabled{opacity:.4;cursor:default}
+.sbtn.green{background:var(--acc);border-color:var(--acc);color:#fff}
+.sbtn.green:hover:not(:disabled){background:#0a7d57}
+.sbtn.blue{background:var(--pri);border-color:var(--pri);color:#fff}
+.sbtn.blue:hover:not(:disabled){background:#154e75}
+
+/* OVERVIEW */
+.ov-card{background:#fff;border-radius:var(--rl);box-shadow:var(--s1);overflow:hidden;margin-bottom:14px}
+.ov-head{padding:13px 20px;border-bottom:1px solid var(--g200);background:var(--g50);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ov-head h2{font-size:14px;font-weight:600}
+.ov-sub{font-size:11px;color:var(--g400);margin-top:2px}
+.ov-table{width:100%;border-collapse:collapse;font-size:12px}
+.ov-table thead th{padding:9px 12px;text-align:left;font-size:10px;font-weight:700;color:var(--g400);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--g200);background:var(--g50);white-space:nowrap}
+.ov-table tbody td{padding:10px 12px;border-bottom:1px solid var(--g100);vertical-align:middle}
+.ov-table tbody tr:last-child td{border-bottom:none}
+.ov-table tbody tr:hover td{background:var(--g50)}
+.nc{display:flex;align-items:center;gap:8px}
+.oa{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;background:var(--g100);color:var(--g600)}
+.oa.pass{background:var(--acc);color:#fff}.oa.fail{background:var(--dan);color:#fff}
+.pbw{display:flex;align-items:center;gap:5px;min-width:80px}
+.pbt{flex:1;height:5px;border-radius:3px;background:var(--g200);overflow:hidden}
+.pbf{height:100%;border-radius:3px}
+.fp{background:var(--acc)}.ff{background:var(--dan)}.fn{background:var(--g300)}
+.ptxt{font-size:11px;font-weight:700;min-width:30px;text-align:right}
+.bres{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700;white-space:nowrap}
+.bres.pass{background:var(--acc-l);color:var(--acc)}
+.bres.fail{background:var(--dan-l);color:var(--dan)}
+.bres.pending{background:var(--g100);color:var(--g400)}
+.gto{font-family:var(--f);font-size:10px;padding:3px 8px;border-radius:5px;border:1.5px solid var(--g200);background:#fff;color:var(--pri);cursor:pointer;font-weight:600;transition:all .15s}
+.gto:hover{border-color:var(--pri);background:var(--pri-l)}
+/* needs-grading badge */
+.ng-badge{font-size:9px;padding:1px 6px;border-radius:8px;background:var(--war-l);color:var(--war);font-weight:700;white-space:nowrap}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--g800);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:var(--s3);z-index:9999;opacity:0;transform:translateY(10px);transition:all .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:760px){
+  .sup-body{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .mc-grid{grid-template-columns:1fr}
+  .steps-bar{display:none}
+}
+@media print{
+  .overlay,.app-header,.sidebar,.sub-card,.hbtn,.steps-bar,.vtog{display:none!important}
+  .sup-body,.exam-wrap{display:block;max-width:100%;padding:0}
+  .qsec,.ov-card,.ehcard{box-shadow:none;border:1px solid #ddd;margin-bottom:8px;page-break-inside:avoid}
+  .expl,.sa-model-box{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="overlay" id="loginOverlay">
+  <div class="lbox">
+    <div class="lhead">
+      <div class="llogo">🏥</div>
+      <div class="ltitle">แบบทดสอบสมรรถนะ 360°</div>
+      <div class="lsub">พยาบาลห้องคลอด · EFM · PPH · NRP · จริยธรรม<br>ปรนัย + อัตนัย · คะแนนเปิดเผยเฉพาะหัวหน้างาน</div>
+    </div>
+    <div class="lbody">
+      <div style="font-size:11px;font-weight:700;color:var(--g600);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">บทบาทของคุณ</div>
+      <div class="rgrid">
+        <div class="rc sel" id="rc-nurse" onclick="selR('nurse')"><div class="ri">👩‍⚕️</div><div class="rn">พยาบาล</div><div class="rd">ทำแบบทดสอบ</div></div>
+        <div class="rc" id="rc-sup" onclick="selR('sup')"><div class="ri">🔑</div><div class="rn">หัวหน้างาน</div><div class="rd">ดูผล + ให้คะแนนอัตนัย</div></div>
+      </div>
+      <div id="f-nurse">
+        <div class="ff"><label>ชื่อของคุณ</label><select class="fi" id="nurseSelect"><option value="">— เลือกชื่อ —</option></select></div>
+      </div>
+      <div id="f-sup" style="display:none">
+        <div class="ff"><label>รหัสผ่านหัวหน้างาน</label><input type="password" class="fi" id="supPw" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+      </div>
+      <div class="lerr" id="lerr"></div>
+      <button class="lbtn" onclick="doLogin()">เข้าสู่ระบบ</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="app-header" id="appHeader" style="display:none">
+  <div class="hi">
+    <div class="hico">🏥</div>
+    <div class="htxt"><h1>แบบทดสอบสมรรถนะพยาบาลห้องคลอด 360°</h1><p>EFM · PPH · NRP · จริยธรรม — ปรนัย + อัตนัย</p></div>
+    <div class="hrgt">
+      <span class="rbadge" id="roleBadge"></span>
+      <button class="hbtn" id="homeBtn" onclick="goHome()" style="display:none">🏠 หน้าหลัก</button>
+      <button class="hbtn solid" onclick="window.print()">🖨️ พิมพ์</button>
+      <button class="hbtn" onclick="logout()">ออก</button>
+    </div>
+  </div>
+</header>
+
+<div id="appContent"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══ CONFIG ══ */
+const SUP_PASS = 'ward1234';
+const NURSES = [
+  'นางสาวเบญจมาศ ทองดีนอก','นางสาวรังสิยาภา บำรุงไทย',
+  'นางสาวสุรางคณา เยี่ยงอย่าง','นางสาวรัชนียา ทนกระโทก',
+  'นางสาวพรพรรณ ธรรมจริยกุล','นางสาวกนกวรรณ ศิริฤกษ์',
+  'นางสาวอรอนงค์ ขาวสุข','นางสาวขนิษฐา ยนต์สำอางค์',
+  'นางสาวอัญธิกา มีอุดร','นางสาวศุภธิดา โคตรพรม'
+];
+
+/* ══ MODULE DATA ══ */
+/* q.type: 'mcq' | 'sa'
+   MCQ: q.opts[], q.ans (index), q.exp
+   SA:  q.model (เฉลยตัวอย่าง), q.maxScore, q.keywords[] */
+const MODULES = [
+/* ────── EFM: 8 MCQ + 3 SA = 11 ข้อ ────── */
+{
+  id:'efm', label:'📈 EFM', color:'#1a5f8a', light:'#e8f4fd', pass:70,
+  desc:'การแปลผลการตรวจติดตามทารกในครรภ์ด้วยคลื่นไฟฟ้า (Electronic Fetal Monitoring)',
+  sections:[
+    {
+      icon:'📚', color:'#e8f0fe', title:'ความรู้พื้นฐาน EFM',
+      case:'มารดา G2P1 GA 38 wk มีประวัติ gestational diabetes แพทย์สั่งติด EFM ต่อเนื่อง ท่านเป็นพยาบาลเจ้าของไข้',
+      questions:[
+        {type:'mcq',q:'ค่า Baseline FHR ปกติตามเกณฑ์ NICHD 2008 อยู่ในช่วงใด?',
+         opts:['80–120 bpm','110–160 bpm','140–180 bpm','100–150 bpm'],ans:1,
+         exp:'Baseline FHR ปกติ = 110–160 bpm วัดในช่วง 10 นาที ไม่รวม acceleration/deceleration และ sinusoidal pattern'},
+        {type:'mcq',q:'Baseline variability ระดับ "Moderate" (ปกติ) มีค่าเท่าใด?',
+         opts:['Absent = 0 bpm','Minimal ≤5 bpm','Moderate 6–25 bpm','Marked >25 bpm'],ans:2,
+         exp:'Moderate variability = 6–25 bpm บ่งชี้ fetal autonomic nervous system ทำงานดี เป็นระดับที่ดีที่สุด'},
+        {type:'mcq',q:'Acceleration ใน GA ≥32 สัปดาห์ กำหนดว่า FHR ต้องเพิ่มขึ้นอย่างน้อยเท่าใด?',
+         opts:['≥10 bpm นาน ≥10 วิ','≥15 bpm นาน ≥15 วิ','≥20 bpm นาน ≥20 วิ','≥15 bpm นาน ≥30 วิ'],ans:1,
+         exp:'GA ≥32 wk: acceleration ≥15 bpm นาน ≥15 วิ; GA <32 wk: ≥10 bpm/10 วิ; Prolonged acceleration นาน >2 นาที'},
+        {type:'mcq',q:'Variable Deceleration มีลักษณะสำคัญอย่างไรที่ต่างจาก Late Deceleration?',
+         opts:['Variable เกิดจาก cord compression รูปร่าง V/U ไม่สม่ำเสมอ onset แปรปรวน','Variable เกิดจาก uteroplacental insufficiency เหมือน Late','Variable มี onset ช้ากว่า contraction เหมือน Late','Variable พบเฉพาะใน Category I'],ans:0,
+         exp:'Variable decel: cord compression → V/U shape ไม่สม่ำเสมอ onset แปรปรวน; Late decel: uteroplacental insufficiency → สมมาตร onset ช้า >30 วิ หลัง peak contraction'},
+        {type:'sa',q:'อธิบายความแตกต่างระหว่าง Early, Late และ Variable Deceleration ในด้านรูปร่าง สาเหตุ และนัยทางคลินิก พร้อมระบุว่า deceleration ชนิดใดน่าเป็นห่วงมากที่สุดและเพราะเหตุใด',
+         model:'Early decel: รูปสมมาตร mirror contraction, nadir ตรง peak, สาเหตุ head compression (vagal reflex), ปกติใน active phase, ไม่ใช่ ominous sign\nLate decel: onset ช้า >30 วิ หลัง peak, สมมาตร, สาเหตุ uteroplacental insufficiency → fetal hypoxia, Category II/III ต้องแก้ไข\nVariable decel: รูปร่าง V/U ไม่สม่ำเสมอ onset แปรปรวน, cord compression, recurrent >30 วิ = Category III\nน่าเป็นห่วงที่สุด: Late decel เพราะบ่งชี้ fetal hypoxia จาก uteroplacental insufficiency โดยตรง ต้องแก้ไขทันที',
+         maxScore:6,keywords:['Early','Late','Variable','mirror','uteroplacental','cord compression','hypoxia','Category']}
+      ]
+    },
+    {
+      icon:'📈', color:'#e8f5e9', title:'การแปลผลและจัดหมวดหมู่ Strip',
+      case:'Strip EFM: FHR baseline 155 bpm, variability minimal (3 bpm), recurrent late decel 4 ครั้ง, ไม่มี acceleration, UC ทุก 2–3 นาที นาน 50–60 วิ มารดา GA 39 wk ได้รับ oxytocin 10 mU/min',
+      questions:[
+        {type:'mcq',q:'จาก Strip ข้างต้น ควรจัดอยู่ใน Category ใด?',
+         opts:['Category I — ปกติทุกอย่าง','Category II — ต้องเฝ้าระวัง','Category III — ต้องแก้ไขทันที','ไม่มีข้อมูลเพียงพอในการจัดหมวดหมู่'],ans:2,
+         exp:'Category III = Minimal/Absent variability + recurrent late/variable decel ≥2 ครั้ง/20 นาที หรือ sinusoidal pattern → ต้องดำเนินการแก้ไขทันที'},
+        {type:'mcq',q:'Tachysystole คืออะไร และควรดำเนินการอย่างไรเมื่อพบ?',
+         opts:['UC ≥3 ครั้ง/10 นาที → เพิ่ม oxytocin','UC >5 ครั้ง/10 นาที → หยุด oxytocin + แจ้งแพทย์','UC นาน >120 วิ → เพิ่ม IV fluid','UC แรง >200 MVU → เปลี่ยนท่าเท่านั้น'],ans:1,
+         exp:'Tachysystole = UC >5 ครั้ง/10 นาที วัดใน 2 ช่วงติดกัน; ต้องหยุด oxytocin, เปลี่ยนท่า, O₂, IV fluid, แจ้งแพทย์'},
+        {type:'mcq',q:'Category I Strip มีเกณฑ์ข้อใดบ้าง?',
+         opts:['FHR 110–160 bpm + moderate variability + ไม่มี late/variable decel + มีหรือไม่มี acceleration','FHR 110–160 bpm + minimal variability + มี acceleration','FHR ใดก็ได้ถ้า variability moderate','Absent variability + acceleration ปกติ'],ans:0,
+         exp:'Category I (ปกติทุกข้อ): Baseline 110–160 bpm + Moderate variability + ไม่มี late/variable decel + มีหรือไม่มี acceleration + ไม่มีหรือมี early decel'},
+        {type:'mcq',q:'Sinusoidal Pattern คืออะไร และจัดอยู่ใน Category ใด?',
+         opts:['FHR แกว่งสม่ำเสมอ 3–5 รอบ/นาที ≥20 นาที ไม่มี acceleration → Category III','FHR เพิ่มลดสลับกัน → Category I','FHR แกว่งไม่สม่ำเสมอ → Category II','FHR แกว่งพร้อม acceleration → Category II'],ans:0,
+         exp:'Sinusoidal pattern: FHR oscillation สม่ำเสมอ 3–5 รอบ/นาที amplitude 5–15 bpm นาน ≥20 นาที ไม่มี acceleration → Category III บ่งชี้ fetal anemia/severe hypoxia'},
+        {type:'sa',q:'ท่านพบ Strip Category III ในมารดา GA 39 wk ที่ได้รับ oxytocin 10 mU/min จงวางแผนการดูแลตามลำดับความสำคัญ อธิบายเหตุผลแต่ละขั้นตอน และอธิบายวิธีรายงานแพทย์ด้วย SBAR',
+         model:'ลำดับ:\n1) หยุด oxytocin ทันที — ลด UC frequency ลด uteroplacental insufficiency\n2) เปลี่ยนท่า left lateral decubitus — ป้องกัน aortocaval compression\n3) O₂ mask 8–10 L/min — เพิ่ม maternal oxygenation\n4) IV fluid bolus LRS 500 mL — เพิ่ม uteroplacental perfusion\n5) แจ้งแพทย์ทันทีด้วย SBAR\nSBAR: S="พบ Strip Category III ในมารดาชื่อ... GA 39 wk" B="G?P? GDM ได้รับ oxytocin 10 mU/min V/S BP...HR..." A="Strip minimal variability + recurrent late decel 4 ครั้ง ไม่มี acceleration คาด fetal hypoxia" R="ขอให้แพทย์มาประเมินและพิจารณา emergency delivery"\n6) เตรียม OR/NICU\n7) บันทึกทุก intervention + เวลา',
+         maxScore:8,keywords:['หยุด oxytocin','lateral','O₂','IV fluid','SBAR','Situation','Background','Assessment','Recommendation','บันทึก']}
+      ]
+    },
+    {
+      icon:'🔧', color:'#e8f0fe', title:'การติดตั้งและบันทึก EFM',
+      case:'มารดา G1P0 GA 40 wk เจ็บครรภ์สม่ำเสมอ แพทย์สั่ง continuous EFM',
+      questions:[
+        {type:'mcq',q:'ตำแหน่งวาง Tocotransducer ที่ถูกต้องคือที่ใด?',
+         opts:['บริเวณ fundus uteri ตำแหน่งที่หดรัดตัวชัดที่สุด','บริเวณ umbilicus','บริเวณ symphysis pubis','ตำแหน่งเดียวกับ Doppler transducer'],ans:0,
+         exp:'Tocotransducer วางที่ fundus uteri บริเวณที่หดรัดตัวชัดสุด เพื่อวัดความถี่/ระยะเวลา UC; Doppler transducer วางบริเวณที่ FHR ชัด (ตำแหน่ง back ทารก)'},
+        {type:'mcq',q:'ความเร็วกระดาษ Strip EFM มาตรฐานคือเท่าใด?',
+         opts:['1 cm/min','3 cm/min','6 cm/min','10 cm/min'],ans:1,
+         exp:'ความเร็วมาตรฐาน = 3 cm/min ทำให้ 1 ช่อง = 10 วิ; ใช้ได้ทั่วไป; ความเร็ว 1 cm/min ใช้เมื่อต้องการดูภาพรวมระยะยาว'},
+        {type:'sa',q:'อธิบายขั้นตอนการติดตั้ง EFM ตั้งแต่การเตรียมอุปกรณ์ การเตรียมมารดา การติดตั้ง transducer ไปจนถึงการบันทึกข้อมูลลง Strip พร้อมระบุข้อมูลที่ต้องบันทึกทุกรายการ',
+         model:'เตรียมอุปกรณ์: ตรวจสอบเครื่อง EFM, กระดาษ strip, Gel, Transducer ทั้งสอง, สายไฟ/แบต\nเตรียมมารดา: อธิบายวัตถุประสงค์ ขอ informed consent จัดท่า semi-Fowler/lateral ป้องกัน aortocaval compression\nการติดตั้ง:\n- Leopold maneuver ค้นหา FHR ดีที่สุด\n- ทา gel บน Doppler transducer วางฟัง FHR ≥120 bpm ชัด\n- วาง Toco transducer บน fundus ตำแหน่งแข็งสุด\n- รัด belt กระชับไม่แน่นเกิน\n- ตรวจสอบ tracing คุณภาพดีก่อนออกจากห้อง\nบันทึกลง Strip: ชื่อ-HN, วันที่-เวลาเริ่ม, GA, EDD, ชื่อแพทย์, ยาที่ได้รับ (โดยเฉพาะ oxytocin), speed 3 cm/min, BP/HR มารดา, ลายมือชื่อพยาบาล',
+         maxScore:6,keywords:['Leopold','Doppler','Toco','fundus','gel','belt','HN','ชื่อ','GA','oxytocin','speed','ลายมือชื่อ']}
+      ]
+    }
+  ]
+},
+/* ────── PPH: 8 MCQ + 3 SA = 11 ข้อ ────── */
+{
+  id:'pph', label:'🩸 PPH', color:'#be185d', light:'#fce7f3', pass:70,
+  desc:'การป้องกันและจัดการภาวะตกเลือดหลังคลอด (Postpartum Hemorrhage)',
+  sections:[
+    {
+      icon:'⚠️', color:'#fce7f3', title:'การประเมินและวินิจฉัย PPH',
+      case:'มารดา G3P2 อายุ 35 ปี คลอดปกติ ทารก 4,200 g คลอดนาน 18 ชม. เลือดออก 620 mL ใน 30 นาที มดลูกหดไม่ดี HR 112 bpm BP 88/58 mmHg',
+      questions:[
+        {type:'mcq',q:'PPH หลังคลอดทางช่องคลอดกำหนดโดยการเสียเลือดเท่าใด?',
+         opts:['≥300 mL ใน 24 ชม.','≥500 mL ใน 24 ชม.','≥750 mL ใน 24 ชม.','≥1,000 mL ใน 24 ชม.'],ans:1,
+         exp:'PPH: ≥500 mL หลังคลอดปกติ; ≥1,000 mL หลัง C/S; Severe PPH ≥1,000 mL หรือมีอาการ hemodynamic instability'},
+        {type:'mcq',q:'Shock Index (SI) ของมารดารายนี้ (HR 112, SBP 88) และความหมายคือ?',
+         opts:['SI = 0.78 → ปกติ','SI = 1.27 → significant hemorrhagic shock ต้องการเลือด','SI = 1.27 → mild blood loss','SI = 0.78 → severe shock'],ans:1,
+         exp:'SI = HR÷SBP = 112÷88 ≈ 1.27; SI >0.9 = significant shock ต้องการ blood replacement; >1.7 = severe shock → MTP ทันที'},
+        {type:'mcq',q:'ปัจจัยเสี่ยง PPH หลักในมารดารายนี้คืออะไร?',
+         opts:['G3P2 เท่านั้น','Macrosomia + Prolonged labor + Multiparity','อายุ 35 ปีเท่านั้น','น้ำหนักทารก 4,200 g เท่านั้น'],ans:1,
+         exp:'Macrosomia (>4,000 g) → uterine overdistension → atony; Prolonged labor → uterine fatigue; Multiparity ≥3 → atony บ่อยขึ้น; รวมกัน = high risk'},
+        {type:'mcq',q:'สาเหตุ PPH ตาม "4T" ที่น่าจะเป็นในมารดารายนี้คือ?',
+         opts:['Trauma — ฉีกขาด perineum','Tissue — รกค้าง','Tone — Uterine atony','Thrombin — DIC'],ans:2,
+         exp:'Uterine atony ~80% ของ PPH; รายนี้มีปัจจัยเสี่ยง atony: macrosomia, prolonged labor, multiparity — ต้องตรวจ 4T ครบทุกข้อเสมอ'},
+        {type:'sa',q:'ท่านพบมารดารายนี้มีเลือดออกมากหลังคลอด จงอธิบายการประเมินเบื้องต้นโดยใช้ ABCDE และ 4T อย่างเป็นระบบ พร้อมระบุว่าจะส่ง lab อะไรบ้างและเพราะเหตุใด',
+         model:'ABCDE:\nA-Airway: เปิดโล่ง พูดได้\nB-Breathing: RR, SpO₂ → ใส่ O₂ ถ้า SpO₂ <95%\nC-Circulation: HR 112 BP 88/58 (SI=1.27) ผิวซีด เย็นชื้น → significant shock\nD-Disability: ระดับสติ GCS ปวด\nE-Exposure: ตรวจ perineum uterus birth canal\n4T:\nTone: คลำ uterus — นุ่มขยายตัว (atony)\nTissue: รก-เยื่อหุ้มรกครบหรือไม่\nTrauma: cervix vagina perineum ฉีกขาด\nThrombin: bleeding pattern ประวัติยา anticoagulant\nLab:\n- CBC: Hb/Hct PLT\n- Coagulation: PT aPTT fibrinogen (ตรวจ/ป้องกัน DIC)\n- Blood type & crossmatch: เตรียมเลือด\n- Electrolytes BUN/Cr: ประเมิน renal perfusion',
+         maxScore:7,keywords:['ABCDE','4T','Tone','Tissue','Trauma','Thrombin','SI','CBC','coagulation','type & crossmatch']}
+      ]
+    },
+    {
+      icon:'🏃', color:'#fce7f3', title:'การจัดการและการรักษา PPH',
+      case:'ยืนยัน Uterine atony เลือดออกต่อเนื่อง รวมแล้ว 1,800 mL ให้ยา uterotonics ครบแล้วแต่มดลูกยังหดไม่ดี',
+      questions:[
+        {type:'mcq',q:'ลำดับการให้ยา Uterotonics ที่ถูกต้องที่สุดคือ?',
+         opts:['Oxytocin → Ergometrine → Misoprostol/Carboprost → Tranexamic acid','Misoprostol → Oxytocin → Carboprost','Ergometrine → Oxytocin → Misoprostol','Carboprost → Oxytocin → Ergometrine'],ans:0,
+         exp:'Oxytocin 10 IU IM/IV = 1st; Ergometrine 0.2 mg IM = 2nd (CI: HTN); Misoprostol 800 mcg SL หรือ Carboprost 0.25 mg IM = 3rd; TXA 1 g IV ≤3 ชม. ทุกราย'},
+        {type:'mcq',q:'Tranexamic acid (TXA) ควรให้เมื่อใดและขนาดเท่าใด?',
+         opts:['1 g IV ช้าเมื่อวินิจฉัย PPH ภายใน 3 ชม. หลังคลอด','2 g IM ทันทีหลังคลอดทุกราย','0.5 g PO วันละ 3 ครั้ง','1 g IV เมื่อเสียเลือด >1,500 mL เท่านั้น'],ans:0,
+         exp:'TXA 1 g IV ช้า ≥10 นาที เมื่อวินิจฉัย PPH ภายใน 3 ชม. หลังคลอด; ซ้ำ 1 g ถ้ายังเลือดออกหลัง 30 นาที; ให้ควบคู่กับ uterotonics'},
+        {type:'mcq',q:'Massive Transfusion Protocol (MTP) เริ่มเมื่อใด และอัตราส่วนเลือดที่ให้คือ?',
+         opts:['เสียเลือด ≥1,500 mL; pRBC:FFP:PLT = 1:1:1','เสียเลือด ≥500 mL; pRBC:FFP:PLT = 2:1:1','เสียเลือด ≥3,000 mL; pRBC เท่านั้น','Hb <7 g/dL; pRBC เท่านั้น'],ans:0,
+         exp:'MTP: เสียเลือด ≥1,500 mL หรือคาดต้องให้ ≥10 units/24 ชม.; pRBC:FFP:PLT = 1:1:1 ป้องกัน dilutional coagulopathy'},
+        {type:'mcq',q:'Bakri Balloon ใช้เมื่อใดในการรักษา PPH?',
+         opts:['เมื่อ medical treatment ล้มเหลว ก่อน surgical management','เป็น first-line treatment ทุกราย','ใช้เฉพาะหลังผ่าตัดเท่านั้น','ใช้เฉพาะ PPH จาก placenta previa'],ans:0,
+         exp:'Bakri balloon = uterine tamponade; ใช้เมื่อ medical treatment (uterotonics, TXA, bimanual compression) ล้มเหลว ก่อน B-Lynch / hysterectomy'},
+        {type:'sa',q:'มารดาเสียเลือดรวม 1,800 mL ยาครบแล้วแต่ยังเลือดออก จงวางแผนการดูแลต่อไปตามลำดับ ตั้งแต่ physical intervention จนถึงการพิจารณา surgical management พร้อมเหตุผล',
+         model:'1) Bimanual uterine compression — external+internal กด fundus ลด hemorrhage\n2) เปิด IV 2 เส้นใหญ่ ≥18G เริ่ม MTP pRBC:FFP:PLT=1:1:1\n3) Bakri balloon tamponade — สอด 300–500 mL น้ำ ลด venous/arterial bleeding\n4) ประสาน OR + วิสัญญี เตรียม emergency laparotomy\n5) Surgical options (แพทย์ตัดสินใจ):\n   - B-Lynch suture: compression suture รัดมดลูก\n   - Uterine/Internal iliac artery ligation\n   - Hysterectomy: กรณีล้มเหลวทุกวิธี\n6) ติดตาม: V/S ทุก 5 นาที urine output ≥30 mL/hr lab ซ้ำ อุณหภูมิ (ป้องกัน hypothermia)\n7) Debriefing ทีมหลังเหตุการณ์',
+         maxScore:7,keywords:['Bimanual','MTP','Bakri','B-Lynch','Hysterectomy','urine output','IV 2 เส้น','OR','hypothermia']}
+      ]
+    },
+    {
+      icon:'📋', color:'#fce7f3', title:'การป้องกันและบันทึก PPH',
+      case:'มารดา G2P1 คลอดปกติ แพทย์ให้ Active Management of Third Stage of Labor',
+      questions:[
+        {type:'mcq',q:'Active Management of Third Stage of Labor (AMTSL) ประกอบด้วยอะไรบ้าง?',
+         opts:['Oxytocin + Controlled cord traction + Uterine massage หลังคลอดรก','Ergometrine + Controlled cord traction เท่านั้น','Oxytocin + Immediate cord clamping + Bimanual compression','Misoprostol + Oxytocin ให้พร้อมกัน'],ans:0,
+         exp:'AMTSL: 1) Oxytocin 10 IU IM/IV ใน 1 นาทีแรก 2) Controlled cord traction (Brandt-Andrews) 3) Uterine massage หลังรกคลอด — ลด PPH ได้ ~60%'},
+        {type:'sa',q:'อธิบายวิธีการประเมินและการบันทึก PPH event ในเวชระเบียนอย่างครบถ้วนตามมาตรฐาน พร้อมระบุว่าข้อมูลใดสำคัญที่สุดและเพราะเหตุใด',
+         model:'การประเมิน:\n- ปริมาณเลือด: ชั่งผ้า (1 g = 1 mL) + ประมาณปริมาณในภาชนะ\n- V/S: BP HR ทุก 15 นาที (shock index)\n- Urine output: ≥30 mL/hr\n- Uterine tone ทุก 15 นาที\n- Lochia: สี ปริมาณ กลิ่น\n- ระดับสติ ผิวพรรณ\nบันทึกเวชระเบียน:\n1) เวลา onset + ปริมาณเลือด\n2) สาเหตุ (4T)\n3) ยา: ชื่อ dose route เวลา\n4) V/S ทุก intervention\n5) เวลาแจ้งแพทย์ + คำสั่งที่ได้\n6) การตอบสนองต่อการรักษา\n7) Urine output\n8) ลายมือชื่อผู้บันทึก\nสำคัญที่สุด: Timeline เพราะเป็นหลักฐานทางกฎหมายและช่วย evaluate response ต่อการรักษา',
+         maxScore:6,keywords:['ชั่งผ้า','V/S','urine output','uterine tone','timeline','แจ้งแพทย์','ลายมือชื่อ','4T']}
+      ]
+    }
+  ]
+},
+/* ────── NRP: 8 MCQ + 3 SA = 11 ข้อ ────── */
+{
+  id:'nrp', label:'👶 NRP', color:'#0891b2', light:'#e0f7fa', pass:70,
+  desc:'การช่วยฟื้นคืนชีพทารกแรกเกิด (Neonatal Resuscitation Program, NRP 8th ed. 2021)',
+  sections:[
+    {
+      icon:'🔍', color:'#e0f7fa', title:'การประเมินทารกและ Initial Steps',
+      case:'ทารกแรกเกิดครบกำหนด GA 39 wk คลอดจาก thick meconium-stained amniotic fluid ไม่ร้องไห้ กล้ามเนื้ออ่อนแรง HR 45 bpm หายใจไม่สม่ำเสมอ',
+      questions:[
+        {type:'mcq',q:'3 คำถามเบื้องต้น NRP ที่ต้องถามก่อน ข้อใดไม่ใช่?',
+         opts:['ทารกครบกำหนดหรือไม่?','ทารกร้องหรือหายใจดีหรือไม่?','Muscle tone ดีหรือไม่?','น้ำหนักแรกเกิดอยู่ในเกณฑ์ปกติหรือไม่?'],ans:3,
+         exp:'3 คำถาม NRP: 1) ครบกำหนด? 2) ร้อง/หายใจดี? 3) Tone ดี? ถ้าครบ 3 ข้อ → routine care; ถ้าไม่ใช่ข้อใด → NRP; น้ำหนักไม่ใช่หนึ่งในนั้น'},
+        {type:'mcq',q:'Initial Steps ของ NRP ต้องเสร็จภายใน "Golden Minute" คือกี่วินาที?',
+         opts:['30 วิ: Warm+Dry+Stimulate','60 วิ: Warm+Dry+Stimulate+Clear airway+Reposition','90 วิ: Warm+Dry+Stimulate+PPV','120 วิ: Initial steps + PPV'],ans:1,
+         exp:'"Golden Minute" = 60 วิ: W-D-S-C-R (Warm, Dry, Stimulate, Clear airway, Reposition) แล้วประเมิน HR + breathing'},
+        {type:'mcq',q:'ตาม NRP 2021 ใน Meconium-stained fluid ควรจัดการ meconium อย่างไร?',
+         opts:['Intubate ทันทีเพื่อ suction meconium ทุกราย','ไม่แนะนำ routine suction; ทำ initial steps และ PPV ถ้าจำเป็น','Suction nasopharynx ด้วย bulb ทุกราย','รอกุมารแพทย์ก่อนดำเนินการ'],ans:1,
+         exp:'NRP 2021: ไม่แนะนำ routine tracheal suction ทั้ง vigorous และ non-vigorous; หลักฐาน RCT ไม่พบประโยชน์; ทำ initial steps + PPV ทันทีถ้า HR <100 หรือไม่หายใจ'},
+        {type:'mcq',q:'Apgar score ของทารกรายนี้ที่ 1 นาทีน่าจะเป็นเท่าใด? (ไม่ร้อง tone อ่อน HR 45 ผิวเขียว หายใจไม่สม่ำเสมอ)',
+         opts:['0–3 (Severe depression)','4–6 (Moderate depression)','7–10 (ปกติ)','ไม่สามารถประเมินได้จากข้อมูลที่มี'],ans:0,
+         exp:'Apgar: HR <100=0, หายใจไม่สม่ำเสมอ=1, Tone อ่อน=1, ผิวเขียว=0; รวม ~2–3 → Severe depression ต้อง NRP ทันที'},
+        {type:'sa',q:'อธิบายการเตรียมอุปกรณ์ NRP ก่อนคลอด high-risk delivery ให้ครบถ้วนทุกหมวด และระบุว่าอุปกรณ์ใดสำคัญที่สุดพร้อมเหตุผล',
+         model:'หมวดความอบอุ่น: Radiant warmer เปิดล่วงหน้า, ผ้าอุ่น ≥2 ผืน\nหมวด Airway: Suction bulb, Catheter 10Fr, Laryngoscope blade 0+1, ตรวจแบตเตอรี่\nหมวด Ventilation: BVM newborn+term (240 mL), ETT 2.5/3.0/3.5/4.0+stylet, LMA size 1, Pulse oximeter+probe\nหมวด Circulation: Umbilical catheter 3.5F/5F, Normal saline 30 mL, Epinephrine 1:10,000, Syringe 1/3/10 mL, 3-way stopcock\nหมวด Monitor: Cardiac monitor, CO₂ detector, Glucometer\nสำคัญที่สุด: BVM+O₂ source เพราะ PPV คือ intervention สำคัญสุดใน NRP; >90% ของทารกตอบสนองต่อ ventilation อย่างเดียว',
+         maxScore:6,keywords:['Radiant warmer','Laryngoscope','BVM','ETT','Epinephrine','Pulse oximeter','Umbilical catheter','Suction','CO₂']}
+      ]
+    },
+    {
+      icon:'💨', color:'#e0f7fa', title:'PPV, Chest Compression และการใช้ยา',
+      case:'หลัง initial steps 60 วิ: HR ยัง 45 bpm ทารกไม่หายใจ SpO₂ 55%',
+      questions:[
+        {type:'mcq',q:'PPV ควรเริ่มด้วยอัตราและ FiO₂ เท่าใดในทารกครบกำหนด?',
+         opts:['20–30 ครั้ง/นาที FiO₂ 100%','40–60 ครั้ง/นาที FiO₂ 21% (Room air)','60–80 ครั้ง/นาที FiO₂ 40%','40–60 ครั้ง/นาที FiO₂ 100%'],ans:1,
+         exp:'PPV: 40–60 ครั้ง/นาที; FiO₂ 21% (room air) สำหรับทารกครบกำหนด ≥36 wk; preterm <35 wk เริ่ม 21–30%; เพิ่มตาม SpO₂ target'},
+        {type:'mcq',q:'เริ่ม Chest Compression เมื่อ HR เท่าใดหลัง adequate PPV 30 วิ และ ratio คือ?',
+         opts:['HR <100; ratio 15:2','HR <60; ratio 3:1 (90 CC + 30 breaths/min)','HR <80; ratio 5:1','HR <60; ratio 15:2'],ans:1,
+         exp:'Chest compression: HR <60 bpm หลัง PPV 30 วิที่มี chest rise ดี; ratio 3:1 = 90 compressions+30 breaths/min; 2-thumb technique บน lower 1/3 sternum ลึก 1/3 AP'},
+        {type:'mcq',q:'ขนาดยา Epinephrine ทาง IV/IO สำหรับ NRP คือ?',
+         opts:['0.1–0.3 mg/kg เมื่อ HR <100','0.01–0.03 mg/kg เมื่อ HR <60 หลัง PPV+CC 60 วิ','0.001 mg/kg เมื่อ HR <60 หลัง PPV 30 วิ','1 mg IV ทันทีที่เริ่ม NRP'],ans:1,
+         exp:'Epinephrine IV/IO: 0.01–0.03 mg/kg (0.1–0.3 mL/kg ของ 1:10,000) เมื่อ HR <60 หลัง PPV+CC 60 วิ; ET route: 0.05–0.10 mg/kg (ประสิทธิภาพต่ำกว่า); ซ้ำทุก 3–5 นาที'},
+        {type:'mcq',q:'SpO₂ target ในทารกแรกเกิดที่ 5 นาทีหลังคลอดควรเป็นเท่าใด?',
+         opts:['60–65%','70–75%','80–85%','95–100%'],ans:2,
+         exp:'SpO₂ target (NRP 2021): 1 min=60–65%, 2 min=65–70%, 3 min=70–75%, 4 min=75–80%, 5 min=80–85%, 10 min=85–95%; ทารกปกติ SpO₂ ค่อยๆ เพิ่ม'},
+        {type:'sa',q:'ขณะให้ PPV 30 วิ พบว่า chest rise ไม่ดีเลย ท่านจะดำเนินการตาม MR. SOPA อย่างไร? อธิบายแต่ละขั้นตอนพร้อมเหตุผลและบอกวิธีประเมิน response',
+         model:'M = Mask adjustment: ปรับ mask ให้ครอบ mouth+nose แนบสนิท ป้องกัน air leak → ดู chest rise\nR = Reposition: จัด "sniffing position" คอตึงเล็กน้อย ไม่ hyperextend → เปิด airway\nS = Suction: ดูด secretion/meconium ใน mouth ก่อน แล้ว nose → ลด resistance\nO = Open mouth: อ้าปากทารกเล็กน้อยด้วยนิ้วก้อย → ลด obstruction\nP = Pressure increase: เพิ่ม PIP ทีละ 5 cmH₂O max 40 cmH₂O → สังเกต chest rise\nA = Airway alternative: ETT หรือ LMA size 1 ถ้ายังไม่ดี\nประเมิน response:\n- ดู chest rise ขณะ PPV\n- ฟัง breath sounds\n- HR ด้วย pulse oximeter ทุก 30 วิ\n- HR เพิ่มขึ้น = ได้ผล',
+         maxScore:6,keywords:['Mask','Reposition','sniffing','Suction','Open','Pressure','ETT','LMA','chest rise','HR']}
+      ]
+    },
+    {
+      icon:'📋', color:'#e0f7fa', title:'การบันทึกและดูแลหลัง NRP',
+      case:'ทารกตอบสนองดี HR กลับมา 130 bpm หายใจสม่ำเสมอ SpO₂ 97% กำลังส่งต่อทีมกุมาร',
+      questions:[
+        {type:'mcq',q:'Apgar score ประเมินที่เวลาใดหลังคลอด?',
+         opts:['1 นาที เท่านั้น','1 และ 5 นาที และ 10 นาทีถ้ายังไม่ดี','5 นาที เท่านั้น','ทุก 15 นาทีตลอด 1 ชม.'],ans:1,
+         exp:'Apgar ประเมินที่ 1 นาที (initial response) และ 5 นาที (resuscitation response); ถ้า 5 นาที <7 → ประเมินต่อทุก 5 นาที ถึง 20 นาที'},
+        {type:'sa',q:'จงอธิบายสิ่งที่ต้องบันทึกใน NRP event note อย่างครบถ้วน และวิธีส่งต่อ (Handoff) ด้วย SBAR แก่ทีมกุมาร พร้อมระบุวิธีให้ข้อมูลแก่มารดาและครอบครัว',
+         model:'NRP Event Note:\n- เวลาเกิด GA birth weight sex\n- Apgar 1 5 10 นาที\n- เวลาเริ่ม NRP แต่ละ intervention\n- Initial steps: warm dry stimulate\n- PPV: เวลา PIP FiO₂ chest rise\n- CC: เวลา ระยะเวลา ratio\n- Intubation: ETT size depth เวลา ผู้ใส่\n- ยา: Epi dose route เวลา จำนวนครั้ง\n- HR ณ แต่ละจุด SpO₂ response\n- เวลา HR ≥100 และ ≥60\n- ลายมือชื่อผู้ดำเนินการทุกคน\nSBAR: S="ทารก GA 39 wk ต้อง NRP" B="meconium ไม่ร้อง HR 45 ได้ PPV+CC+Epi 1 ครั้ง" A="ตอบสนองดี HR 130 SpO₂ 97% ETT 3.5 ลึก 9.5" R="ขอทีมกุมารรับ NICU"\nข้อมูลแก่มารดา/ครอบครัว: อธิบายสิ่งที่เกิดขึ้น ภาษาเข้าใจง่าย ให้พบลูก ตอบคำถาม ให้กำลังใจ ไม่ใช้ศัพท์เทคนิค',
+         maxScore:6,keywords:['Apgar','เวลา','PPV','CC','Epinephrine','ETT','HR','SBAR','มารดา','ครอบครัว']}
+      ]
+    }
+  ]
+},
+/* ────── ETHICS: 8 MCQ + 3 SA = 11 ข้อ ────── */
+{
+  id:'ethics', label:'⚖️ จริยธรรม', color:'#6c3fc5', light:'#f0ebff', pass:70,
+  desc:'จริยธรรมและจรรยาบรรณสำหรับพยาบาลห้องคลอด',
+  sections:[
+    {
+      icon:'⚖️', color:'#f0ebff', title:'จริยธรรมและสิทธิผู้ป่วย',
+      case:'มารดาวัยรุ่น 17 ปี G1P0 GA 38 wk ปฏิเสธ EFM และการตรวจภายใน บิดามารดาต้องการให้ทีมทำทุกอย่าง แพทย์ขอให้ท่านจัดการสถานการณ์',
+      questions:[
+        {type:'mcq',q:'หลักจริยธรรมพยาบาล "Autonomy" หมายถึงอะไร?',
+         opts:['การทำประโยชน์สูงสุดแก่ผู้ป่วย','สิทธิบุคคลในการตัดสินใจด้วยตนเองบนพื้นฐานข้อมูลครบถ้วน','การป้องกันผู้ป่วยจากอันตราย','ความเป็นธรรมในการจัดสรรทรัพยากร'],ans:1,
+         exp:'Autonomy = สิทธิบุคคลในการตัดสินใจเกี่ยวกับตนเองโดยอิสระ บนพื้นฐานข้อมูลครบถ้วน (Informed decision); พยาบาลต้องเคารพแม้จะไม่เห็นด้วย'},
+        {type:'mcq',q:'เมื่อมารดาปฏิเสธการรักษา ขั้นตอนแรกที่พยาบาลควรทำคือ?',
+         opts:['บังคับทำตามแพทย์สั่งเพราะอยู่ในความเสี่ยง','อธิบายความเสี่ยงและประโยชน์อย่างครบถ้วนด้วยภาษาที่เข้าใจง่าย','รายงานครอบครัวทันทีเพื่อช่วยโน้มน้าว','บันทึกว่าไม่ให้ความร่วมมือ'],ans:1,
+         exp:'Informed refusal: 1) อธิบายข้อมูลครบถ้วน ประเมิน competency 2) บันทึก informed refusal 3) ประสานทีม; ไม่บังคับหรือกดดัน'},
+        {type:'mcq',q:'มารดาอายุ 17 ปี มีสิทธิ์ตัดสินใจด้านการรักษาหรือไม่?',
+         opts:['ไม่มีสิทธิ์เลย ต้องให้ผู้ปกครองตัดสินทุกกรณี','มีสิทธิ์บางส่วนโดยเฉพาะเรื่องร่างกายตนเอง ควรประเมิน competency','ไม่มีสิทธิ์ถ้าอายุต่ำกว่า 18 ปี','มีสิทธิ์เต็มที่เหมือนผู้ใหญ่'],ans:1,
+         exp:'ผู้เยาว์มีสิทธิ์บางส่วนในเรื่องร่างกายตนเอง; ควรประเมิน competency (เข้าใจข้อมูล ตัดสินใจสม่ำเสมอ); ปรึกษา social worker + แพทย์'},
+        {type:'mcq',q:'การเปิดเผยข้อมูลสุขภาพของมารดาให้สามีโดยไม่ได้รับความยินยอม ละเมิดหลักจริยธรรมใด?',
+         opts:['Beneficence','Non-maleficence','Confidentiality และ Autonomy','Justice'],ans:2,
+         exp:'Confidentiality + Autonomy: ข้อมูลสุขภาพเป็นข้อมูลส่วนตัว การเปิดเผยแม้แก่สามีโดยไม่ได้รับอนุญาต = ละเมิดทั้งสอง ยกเว้นฉุกเฉินหรือกฎหมายบังคับ'},
+        {type:'sa',q:'สถานการณ์นี้มีความขัดแย้งระหว่างหลักจริยธรรมใด? ท่านจะใช้กระบวนการตัดสินใจเชิงจริยธรรม (Ethical Decision-Making) อย่างไร? อธิบายทีละขั้นตอน',
+         model:'ความขัดแย้ง:\n1) Autonomy มารดา (สิทธิปฏิเสธ) vs Beneficence+Non-maleficence (ความปลอดภัยมารดา-ทารก)\n2) Autonomy มารดาผู้เยาว์ vs สิทธิผู้ปกครอง\n3) Fidelity ต่อมารดา vs Duty to protect ทารก\n\nกระบวนการ Ethical Decision-Making:\n1) รวบรวมข้อเท็จจริง: ทำไมปฏิเสธ? กลัวอะไร? เข้าใจความเสี่ยง?\n2) ระบุผู้มีส่วนเกี่ยวข้อง: มารดา ทารก ครอบครัว แพทย์ พยาบาล\n3) ประเมิน competency: เข้าใจข้อมูล ตัดสินใจสม่ำเสมอ\n4) อธิบายความเสี่ยงครบถ้วน ไม่กดดัน\n5) รับฟังความกังวล → หาทางเลือกที่ยอมรับได้\n6) ประสาน social worker + แพทย์\n7) บันทึก informed refusal ลายมือชื่อ\n8) Monitor ด้วยวิธีที่มารดายินยอม (Intermittent auscultation)',
+         maxScore:7,keywords:['Autonomy','Beneficence','Non-maleficence','competency','informed refusal','social worker','Ethical Decision','ผู้มีส่วนเกี่ยวข้อง']}
+      ]
+    },
+    {
+      icon:'🤝', color:'#f0ebff', title:'จรรยาบรรณและความปลอดภัยผู้ป่วย',
+      case:'สังเกตเห็นเพื่อน 3 สถานการณ์: 1) ละเลยล้างมือก่อนตรวจภายใน 2) บันทึก V/S โดยไม่ได้วัดจริง 3) ใช้อุปกรณ์ข้ามมารดา 2 รายโดยไม่ทำความสะอาด',
+      questions:[
+        {type:'mcq',q:'เมื่อพบเพื่อนละเลยล้างมือก่อนทำหัตถการ ควรดำเนินการอย่างไรก่อน?',
+         opts:['รายงานหัวหน้างานทันทีเป็นลายลักษณ์อักษร','พูดคุยโดยตรงกับเพื่อนในที่ส่วนตัวก่อน','เพิกเฉยเพราะไม่ใช่หน้าที่','บอกผู้ป่วยให้ระวังตัวเอง'],ans:1,
+         exp:'Confront colleague โดยตรงในที่ส่วนตัวก่อน → ถ้าไม่เปลี่ยนแปลง รายงานหัวหน้า; ยึด patient safety เป็นสำคัญ; เพิกเฉอ = ละเมิด Non-maleficence'},
+        {type:'mcq',q:'"Closed-loop Communication" ในการทำงานเป็นทีมห้องคลอดหมายถึงอะไร?',
+         opts:['สื่อสารเฉพาะภายในทีม ไม่แจ้งข้อมูลผู้ป่วย','ผู้รับคำสั่งพูดทวนซ้ำ (Read-back) และผู้ส่งยืนยัน','ปิดประตูห้องก่อนรายงานแพทย์','ใช้ระบบโทรศัพท์ภายในเท่านั้น'],ans:1,
+         exp:'Closed-loop: sender → receiver พูดทวน (read-back) → sender ยืนยัน; ลดความผิดพลาดจากการสื่อสารได้ >40%; safety standard ในห้องคลอด/ห้องผ่าตัด'},
+        {type:'mcq',q:'การบันทึก V/S โดยไม่ได้วัดจริงละเมิดหลักจริยธรรมข้อใดสำคัญที่สุด?',
+         opts:['Autonomy','Justice','Veracity (ความซื่อสัตย์)','Beneficence'],ans:2,
+         exp:'Veracity = ความซื่อสัตย์; บันทึกเท็จยังละเมิด Non-maleficence (ผู้ป่วยเสี่ยงอันตราย) + Fidelity (ความไว้วางใจ) + กฎหมายอาญา'},
+        {type:'mcq',q:'การใช้อุปกรณ์ตรวจระหว่างมารดา 2 รายโดยไม่ทำความสะอาดละเมิดหลักจริยธรรมใด?',
+         opts:['เป็นเรื่องอุปกรณ์ ไม่เกี่ยวจริยธรรม','Non-maleficence: เสี่ยง cross-infection + HAI','ผิดเฉพาะระเบียบโรงพยาบาล','Justice เท่านั้น'],ans:1,
+         exp:'Non-maleficence = ห้ามก่อให้เกิดอันตราย; การใช้อุปกรณ์ไม่สะอาด → cross-infection → HAI → ละเมิด Non-maleficence + มาตรฐาน IC'},
+        {type:'sa',q:'จากทั้ง 3 สถานการณ์ ท่านจะดำเนินการอย่างไรในฐานะพยาบาลวิชาชีพ? อธิบายแนวทางจัดการแต่ละสถานการณ์ และสิ่งที่ต้องบันทึกเพื่อป้องกันตนเองทางกฎหมาย',
+         model:'สถานการณ์ 1 — ล้างมือ:\n- พูดคุยในที่ส่วนตัวทันที อ้าง WHO 5 Moments\n- ถ้าซ้ำ รายงานหัวหน้า\n- บันทึก: วัน-เวลา สถานการณ์ การดำเนินการ\n\nสถานการณ์ 2 — บันทึกเท็จ:\n- แจ้งเพื่อนทันทีว่าไม่ยอมรับ\n- รายงานหัวหน้าเป็นลายลักษณ์อักษร\n- ไม่ลงชื่อรับรองข้อมูลที่ไม่แน่ใจ\n- บันทึก: สิ่งที่เห็น วัน-เวลา การดำเนินการ\n\nสถานการณ์ 3 — Cross-contamination:\n- แจ้งเพื่อนและหยุดทันที\n- รายงานหัวหน้า + IC nurse\n- ประเมินมารดาทั้ง 2 ราย\n- บันทึก Incident report\n\nป้องกันตนเองทางกฎหมาย:\n- ทำ Incident report ทันทีทุกกรณี\n- บันทึกว่าแจ้งเพื่อนและหัวหน้าแล้ว\n- ห้ามบันทึกสิ่งที่ตนไม่ได้ทำ',
+         maxScore:7,keywords:['IC','WHO 5 Moments','บันทึก','Incident report','รายงานหัวหน้า','Non-maleficence','Veracity','กฎหมาย']}
+      ]
+    },
+    {
+      icon:'🌱', color:'#f0ebff', title:'การพัฒนาตนเองและความปลอดภัยในการทำงาน',
+      case:'ช่วงขาดแคลนบุคลากร ท่านดูแลมารดา 6 ราย รู้สึกเครียดและเหนื่อยล้า เริ่มทำงานผิดพลาดเล็กน้อย',
+      questions:[
+        {type:'mcq',q:'Nurse Burnout ส่งผลต่อความปลอดภัยผู้ป่วยอย่างไร?',
+         opts:['ไม่มีผลต่อคุณภาพการดูแล','เพิ่มความเสี่ยงผิดพลาดทางการแพทย์ ลด empathy ลด quality of care','มีผลเฉพาะต่อสุขภาพพยาบาล ไม่ส่งผลต่อผู้ป่วย','ทำให้ทำงานระมัดระวังมากขึ้น'],ans:1,
+         exp:'Burnout → เพิ่ม medical errors, ลด attention, ลด empathy, ลด communication quality → ผู้ป่วยมีความเสี่ยงสูงขึ้น; WHO ยืนยันว่า burnout เป็น occupational phenomenon'},
+        {type:'mcq',q:'เมื่อรู้สึกว่าปริมาณงานเกินกำลังจนอาจอันตรายต่อผู้ป่วย ควรทำอะไรก่อน?',
+         opts:['พยายามทำต่อไปโดยไม่แจ้งใคร','แจ้งหัวหน้างานทันทีและขอความช่วยเหลือ','รอผู้ป่วยเกิดอันตรายก่อนจึงรายงาน','ลาป่วยโดยไม่แจ้งหัวหน้า'],ans:1,
+         exp:'Duty of care: พยาบาลต้องแจ้งหัวหน้าเมื่อรู้สึกว่าไม่สามารถดูแลผู้ป่วยได้อย่างปลอดภัย; self-awareness เป็นส่วนสำคัญของ professional responsibility'},
+        {type:'sa',q:'อธิบายแนวทาง Self-care สำหรับพยาบาลห้องคลอดเพื่อป้องกัน Burnout และผิดพลาด พร้อมระบุบทบาทองค์กรและหัวหน้างานในการสนับสนุน',
+         model:'Self-care:\nด้านร่างกาย: นอนหลับเพียงพอ รับประทานอาหารถูกต้อง ออกกำลังกาย\nด้านจิตใจ: Mindfulness, Peer support, Debriefing หลัง critical event, กิจกรรมนันทนาการ\nด้านวิชาชีพ: ตั้ง professional boundaries ขอความช่วยเหลือเมื่อต้องการ\nป้องกันผิดพลาด: Double-check ยาสำคัญ ใช้ checklist Read-back ทุกครั้ง รายงานผิดพลาดทันที\nบทบาทองค์กร/หัวหน้า:\n- สัดส่วนพยาบาล-ผู้ป่วยเหมาะสม\n- โปรแกรม EAP (Employee Assistance Program)\n- Psychological safety — ไม่ลงโทษการรายงานผิดพลาด (no-blame culture)\n- Debriefing หลัง critical events\n- ตาราง scheduling ยืดหยุ่น',
+         maxScore:6,keywords:['Self-care','Burnout','Debriefing','Peer support','checklist','read-back','no-blame','Psychological safety','EAP']}
+      ]
+    }
+  ]
+}
+];
+
+/* ══ STORAGE ══ */
+const SKEY = 'ward360exam_v2';
+let db = JSON.parse(localStorage.getItem(SKEY)||'null');
+if (!db) {
+  db = {
+    mcqAns:    NURSES.map(()=>Object.fromEntries(MODULES.map(m=>[m.id,{}]))),
+    saAns:     NURSES.map(()=>Object.fromEntries(MODULES.map(m=>[m.id,{}]))),
+    saScores:  NURSES.map(()=>Object.fromEntries(MODULES.map(m=>[m.id,{}]))),
+    submitted: NURSES.map(()=>Object.fromEntries(MODULES.map(m=>[m.id,false])))
+  };
+}
+
+/* ══ STATE ══ */
+let role=null, ni=0, curMod=null, curView='ind';
+
+/* ══ HELPERS ══ */
+const getMod = id => MODULES.find(m=>m.id===(id||curMod));
+function allQs(mod){ let out=[],gi=0; mod.sections.forEach((s,si)=>s.questions.forEach((q,qi)=>{ out.push({...q,gi,si,qi}); gi++; })); return out; }
+function mcqQs(mod){ return allQs(mod).filter(q=>q.type==='mcq'); }
+function saQs(mod){ return allQs(mod).filter(q=>q.type==='sa'); }
+function totalMcq(mid){ return mcqQs(getMod(mid)).length; }
+function totalSa(mid){ return saQs(getMod(mid)).length; }
+function maxMcqScore(mid){ return totalMcq(mid); }
+function maxSaScore(mid){ return saQs(getMod(mid)).reduce((s,q)=>s+(q.maxScore||5),0); }
+function maxTotalScore(mid){ return maxMcqScore(mid)+maxSaScore(mid); }
+
+function calcMcqScore(ni,mid){
+  const mod=getMod(mid),ans=db.mcqAns[ni][mid]; let s=0;
+  mcqQs(mod).forEach(q=>{ if(ans[q.gi]===q.ans) s++; });
+  return s;
+}
+function calcSaScore(ni,mid){
+  const scores=db.saScores[ni][mid];
+  return Object.values(scores).reduce((s,v)=>s+(parseFloat(v)||0),0);
+}
+function calcTotal(ni,mid){ return calcMcqScore(ni,mid)+calcSaScore(ni,mid); }
+function calcPct(ni,mid){
+  if(!db.submitted[ni][mid]) return null;
+  return Math.round(calcTotal(ni,mid)/maxTotalScore(mid)*100);
+}
+function getRes(ni,mid){ const p=calcPct(ni,mid); if(p===null)return 'pending'; return p>=(getMod(mid).pass||70)?'pass':'fail'; }
+
+function ovPct(ni){ const done=MODULES.every(m=>db.submitted[ni][m.id]); if(!done)return null; let t=0,mx=0; MODULES.forEach(m=>{t+=calcTotal(ni,m.id);mx+=maxTotalScore(m.id);}); return Math.round(t/mx*100); }
+function ovRes(ni){ const p=ovPct(ni); if(p===null)return 'pending'; return p>=70?'pass':'fail'; }
+function needsGrading(ni,mid){ return db.submitted[ni][mid] && saQs(getMod(mid)).some(q=>db.saAns[ni][mid][q.gi]&&(db.saScores[ni][mid][q.gi]===undefined||db.saScores[ni][mid][q.gi]===''));}
+function anyNeedsGrading(ni){ return MODULES.some(m=>needsGrading(ni,m.id)); }
+
+function getInitials(n){ return n.replace('นางสาว','').trim().split(' ').map(p=>p[0]).join('').slice(0,2); }
+function sv(){ localStorage.setItem(SKEY,JSON.stringify(db)); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800); }
+
+/* progress for nurse */
+function modProgress(ni,mid){ const qs=allQs(getMod(mid)); const ans=qs.filter(q=>q.type==='mcq'&&db.mcqAns[ni][mid][q.gi]!==undefined).length + qs.filter(q=>q.type==='sa'&&db.saAns[ni][mid][q.gi]&&db.saAns[ni][mid][q.gi].trim()).length; return {done:ans,total:qs.length}; }
+function modStatus(ni,mid){ if(db.submitted[ni][mid])return 'done'; const p=modProgress(ni,mid); if(p.done>0)return 'wip'; return 'todo'; }
+
+/* ══ LOGIN ══ */
+let sr='nurse';
+function selR(r){
+  sr=r;
+  document.getElementById('rc-nurse').classList.toggle('sel',r==='nurse');
+  document.getElementById('rc-sup').classList.toggle('sel',r==='sup');
+  document.getElementById('f-nurse').style.display=r==='nurse'?'':'none';
+  document.getElementById('f-sup').style.display=r==='sup'?'':'none';
+  document.getElementById('lerr').textContent='';
+}
+function doLogin(){
+  const err=document.getElementById('lerr');
+  if(sr==='nurse'){
+    const v=document.getElementById('nurseSelect').value;
+    if(!v){err.textContent='กรุณาเลือกชื่อ';return}
+    role='nurse'; ni=parseInt(v);
+    const rb=document.getElementById('roleBadge');
+    rb.textContent='👩‍⚕️ '+NURSES[ni].replace('นางสาว','น.ส.').split(' ')[0];
+    rb.className='rbadge rb-nurse';
+  } else {
+    if(document.getElementById('supPw').value!==SUP_PASS){err.textContent='รหัสผ่านไม่ถูกต้อง';return}
+    role='sup'; ni=0;
+    const rb=document.getElementById('roleBadge');
+    rb.textContent='🔑 หัวหน้างาน'; rb.className='rbadge rb-sup';
+  }
+  document.getElementById('loginOverlay').style.display='none';
+  document.getElementById('appHeader').style.display='';
+  if(role==='nurse'){ document.getElementById('homeBtn').style.display=''; renderNurseLanding(); }
+  else { renderSupLayout(); }
+}
+function logout(){
+  document.getElementById('loginOverlay').style.display='flex';
+  document.getElementById('appHeader').style.display='none';
+  document.getElementById('supPw').value=''; role=null;
+}
+function goHome(){ curMod=null; renderNurseLanding(); }
+
+/* ══ NURSE LANDING ══ */
+function renderNurseLanding(){
+  const stLabel={done:'✅ ส่งแล้ว',wip:'✏️ กำลังทำ',todo:'— ยังไม่เริ่ม'};
+  const stCls={done:'st-done',wip:'st-wip',todo:'st-todo'};
+  const modColors={efm:'#1a5f8a',pph:'#be185d',nrp:'#0891b2',ethics:'#6c3fc5'};
+  document.getElementById('appContent').innerHTML=`
+  <div class="mod-chooser">
+    <div class="mc-title">สวัสดี ${NURSES[ni].replace('นางสาว','น.ส.')} 👋</div>
+    <div class="mc-sub">เลือกสมรรถนะที่ต้องการทดสอบ ทำทีละโมดูล • คะแนนและเฉลยเปิดเผยเฉพาะหัวหน้างาน</div>
+    <div class="mc-grid">
+      ${MODULES.map(m=>{
+        const st=modStatus(ni,m.id);
+        const {done,total}=modProgress(ni,m.id);
+        const mcqCount=totalMcq(m.id), saCount=totalSa(m.id);
+        return `<div class="mc-card ${st==='done'?'done':''}" onclick="startExam('${m.id}')">
+          <div class="mc-status ${stCls[st]}">${stLabel[st]}</div>
+          <div class="mc-card-icon">${m.label.split(' ')[0]}</div>
+          <div class="mc-card-title" style="color:${modColors[m.id]}">${m.label}</div>
+          <div class="mc-card-desc">${m.desc}</div>
+          <div class="mc-card-meta">
+            <span class="mc-pill pill-blue">ปรนัย ${mcqCount} ข้อ</span>
+            <span class="mc-pill pill-orange">อัตนัย ${saCount} ข้อ</span>
+            ${st==='done'?'':`<span class="mc-pill pill-gray">${done}/${total} ตอบแล้ว</span>`}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function startExam(mid){ curMod=mid; renderNurseExam(); }
+
+/* ══ NURSE EXAM ══ */
+function renderNurseExam(){
+  const mod=getMod(), ni_=ni;
+  const sub=db.submitted[ni_][mod.id];
+  const {done,total}=modProgress(ni_,mod.id);
+  let html=`<div class="exam-wrap">`;
+
+  // steps bar
+  html+=`<div class="steps-bar">`;
+  mod.sections.forEach((sec,si)=>{
+    const qs=sec.questions;
+    const secDone=qs.filter((q,qi)=>{
+      const gi=allQs(mod).findIndex(x=>x.si===si&&x.qi===qi);
+      return q.type==='mcq'?db.mcqAns[ni_][mod.id][gi]!==undefined:db.saAns[ni_][mod.id][gi]?.trim();
+    }).length;
+    const secTotal=qs.length;
+    const cls=secDone===secTotal?'completed':secDone>0?'partial':'';
+    html+=`<div class="step ${cls}"><div class="step-icon">${sec.icon}</div><div>${sec.title.split(' ').slice(0,2).join(' ')}</div><div class="step-pct">${secDone}/${secTotal}</div></div>`;
+  });
+  html+=`</div>`;
+
+  // header
+  html+=`<div class="ehcard">
+    <div class="eh-info">
+      <div class="eh-name">${mod.label}</div>
+      <div class="eh-sub">${mod.desc} · ${total} ข้อ (ปรนัย ${totalMcq(mod.id)} + อัตนัย ${totalSa(mod.id)})</div>
+    </div>
+    <div class="eh-stats">
+      <div class="estat"><div class="estat-v">${done}</div><div class="estat-l">ตอบแล้ว/${total}</div></div>
+      ${sub?`<div class="estat"><div class="rpill pending">✅ ส่งแล้ว</div><div class="estat-l" style="margin-top:4px;text-align:center">รอหัวหน้าให้คะแนน</div></div>`:''}
+    </div>
+  </div>`;
+
+  if(sub) html+=`<div class="lock-banner">✅ ส่งแบบทดสอบ ${mod.label} แล้ว — หัวหน้างานกำลังตรวจอัตนัยของคุณ</div>`;
+
+  let gi=0;
+  mod.sections.forEach((sec,si)=>{
+    const secQs=sec.questions;
+    html+=`<div class="qsec">
+      <div class="qsec-head"><div class="qsec-icon" style="background:${sec.color}">${sec.icon}</div>
+      <div class="qsec-title">${si+1}. ${sec.title}</div></div>
+      <div class="case-box"><div class="case-lbl">📋 สถานการณ์</div><div class="case-txt">${sec.case}</div></div>`;
+
+    secQs.forEach((q,qi)=>{
+      const gIdx=gi+qi;
+      html+=`<div class="q-item"><span class="q-type-badge ${q.type==='mcq'?'qtb-mcq':'qtb-sa'}">${q.type==='mcq'?'ปรนัย':'อัตนัย'}</span>
+        <div class="q-num-row"><div class="q-num">${gIdx+1}</div><div class="q-text">${q.q}</div></div>`;
+
+      if(q.type==='mcq'){
+        const uAns=db.mcqAns[ni_][mod.id][gIdx];
+        const keys=['ก','ข','ค','ง'];
+        html+=`<div class="q-opts">`;
+        q.opts.forEach((opt,oi)=>{
+          const sel=uAns===oi;
+          html+=`<div class="opt ${sel?'sel':''} ${sub?'dis':''}" onclick="${sub?'':'pickMCQ('+ni_+',\''+mod.id+'\','+gIdx+','+oi+')'}" id="opt-${gIdx}-${oi}">
+            <div class="opt-k">${keys[oi]}</div><div class="opt-txt">${opt}</div>
+          </div>`;
+        });
+        html+=`</div>`;
+        // after submit, no highlight for nurse
+      } else {
+        const ans=db.saAns[ni_][mod.id][gIdx]||'';
+        html+=`<div class="sa-wrap">
+          <textarea class="sa-textarea" id="sa-${gIdx}" placeholder="พิมพ์คำตอบของคุณที่นี่..." ${sub?'disabled':''} oninput="saveSA(${ni_},'${mod.id}',${gIdx},this.value)">${ans}</textarea>
+          <div class="sa-hint">💡 ตอบให้ครบประเด็น คะแนนเต็ม ${q.maxScore} คะแนน — หัวหน้างานจะตรวจให้คะแนน</div>
+        </div>`;
+      }
+      html+=`</div>`;
+    });
+    gi+=secQs.length;
+    html+=`</div>`;
+  });
+
+  if(!sub){
+    html+=`<div class="sub-card"><div class="sub-row">
+      <div class="sub-info">ตอบแล้ว <strong>${done}/${total}</strong> ข้อ</div>
+      <div style="display:flex;gap:8px">
+        <button class="sbtn" onclick="goHome()">← กลับหน้าหลัก</button>
+        <button class="sbtn green" onclick="submitMod(${ni_},'${mod.id}')">📤 ส่ง ${mod.label}</button>
+      </div>
+    </div>
+    ${done<total?`<div style="font-size:11px;color:var(--war);margin-top:6px">⚠️ ตอบยังไม่ครบ ข้อที่เหลือจะได้ 0 คะแนน</div>`:''}
+    </div>`;
+  } else {
+    html+=`<div class="sub-card"><div class="sub-row">
+      <div class="sub-info" style="color:var(--acc)">✅ ส่งแบบทดสอบนี้แล้ว</div>
+      <button class="sbtn" onclick="goHome()">← กลับหน้าหลัก</button>
+    </div></div>`;
+  }
+
+  html+=`</div>`;
+  document.getElementById('appContent').innerHTML=html;
+}
+
+function pickMCQ(ni_,mid,gi,oi){
+  if(db.submitted[ni_][mid]) return;
+  db.mcqAns[ni_][mid][gi]=oi; sv();
+  // update UI
+  const mod=getMod(mid);
+  getMod(mid).sections.forEach(sec=>sec.questions.forEach(q=>{
+    if(q.type==='mcq') return;
+  }));
+  const qCount=allQs(getMod(mid)).filter(q=>q.type==='mcq').length;
+  for(let k=0;k<4;k++){
+    const el=document.getElementById(`opt-${gi}-${k}`);
+    if(el){ el.classList.toggle('sel',k===oi); el.querySelector('.opt-k').style.cssText=k===oi?'background:var(--pri);border-color:var(--pri);color:#fff':''; }
+  }
+  // update progress
+  renderNurseExamProgress(ni_,mid);
+}
+
+function saveSA(ni_,mid,gi,val){
+  if(!db.saAns[ni_][mid]) db.saAns[ni_][mid]={};
+  db.saAns[ni_][mid][gi]=val; sv();
+  renderNurseExamProgress(ni_,mid);
+}
+
+function renderNurseExamProgress(ni_,mid){
+  const {done,total}=modProgress(ni_,mid);
+  const el=document.querySelector('.ehcard .estat-v');
+  if(el) el.textContent=done;
+}
+
+function submitMod(ni_,mid){
+  if(!confirm(`ยืนยันส่งแบบทดสอบ "${getMod(mid).label}"?\nหลังส่งแล้วจะไม่สามารถแก้คำตอบได้`)) return;
+  db.submitted[ni_][mid]=true; sv();
+  toast('✅ ส่งแบบทดสอบเรียบร้อยแล้ว!');
+  renderNurseExam();
+}
+
+/* ══ SUPERVISOR LAYOUT ══ */
+function renderSupLayout(){
+  document.getElementById('appContent').innerHTML=`
+  <div class="sup-body">
+    <aside class="sidebar">
+      <div class="scard">
+        <div class="vtog">
+          <button class="vbtn active" id="vbInd" onclick="setView('ind')">รายบุคคล</button>
+          <button class="vbtn" id="vbOv" onclick="setView('ov')">ภาพรวม</button>
+        </div>
+        <div class="stitle" style="margin-top:7px">รายชื่อพยาบาล</div>
+        <div class="nlist" id="nurseList"></div>
+      </div>
+      <div class="scard" id="progCard">
+        <div class="stitle">ความก้าวหน้ารายสมรรถนะ</div>
+        <div class="prog-wrap" id="progMini"></div>
+      </div>
+    </aside>
+    <main id="supMain"></main>
+  </div>`;
+  renderSupSidebar();
+  renderSupMain();
+}
+
+function setView(v){
+  curView=v;
+  document.getElementById('vbInd')?.classList.toggle('active',v==='ind');
+  document.getElementById('vbOv')?.classList.toggle('active',v==='ov');
+  renderSupMain();
+}
+
+function selNurse(i){ ni=i; curView='ind'; renderSupSidebar(); renderSupMain(); }
+
+function renderSupSidebar(){
+  const list=document.getElementById('nurseList');
+  if(!list) return;
+  const modColors={efm:'#1a5f8a',pph:'#be185d',nrp:'#0891b2',ethics:'#6c3fc5'};
+  list.innerHTML=NURSES.map((n,i)=>{
+    const res=ovRes(i); const pct=ovPct(i);
+    const ng=anyNeedsGrading(i);
+    const short=n.replace('นางสาว','').trim().split(' ')[0];
+    let avCls='nav-av'; if(res==='pass')avCls+=' pass'; else if(res==='fail')avCls+=' fail';
+    return `<div class="nitem ${i===ni&&curView==='ind'?'active':''}" onclick="selNurse(${i})">
+      <div class="${avCls}">${getInitials(n)}</div>
+      <div class="ninfo">
+        <div class="nname">${i+1}. ${short}</div>
+        <div class="npct">${pct!==null?pct+'%':MODULES.some(m=>db.submitted[i][m.id])?'ส่งบางส่วน':'รอส่ง'}</div>
+      </div>
+      ${ng?`<span class="ng-badge">ตรวจ</span>`:`<span class="bsm ${res==='pass'?'bpass':res==='fail'?'bfail':'bpend'}">${res==='pass'?'✓':res==='fail'?'✗':'—'}</span>`}
+    </div>`;
+  }).join('');
+
+  const pm=document.getElementById('progMini');
+  if(!pm) return;
+  const modColors2={efm:'#1a5f8a',pph:'#be185d',nrp:'#0891b2',ethics:'#6c3fc5'};
+  pm.innerHTML=MODULES.map(m=>{
+    const pct=calcPct(ni,m.id);
+    const ng=needsGrading(ni,m.id);
+    return `<div class="prog-row">
+      <div class="prog-lbl">${m.label.replace(/[^\u0E00-\u0E7Fa-z A-Z]/g,'').trim()||m.label}</div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct||0}%;background:${modColors2[m.id]}"></div></div>
+      <div class="prog-val" style="color:${modColors2[m.id]}">${pct!==null?pct+'%':ng?'ตรวจ':'—'}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderSupMain(){
+  if(curView==='ov') renderOverview();
+  else renderSupExam();
+}
+
+/* ══ SUP EXAM VIEW ══ */
+function renderSupExam(){
+  const ni_=ni;
+
+  // module tabs
+  let html=`<div class="scard" style="margin-bottom:14px;overflow:hidden">
+    <div style="display:flex;overflow-x:auto">
+    ${MODULES.map(m=>{
+      const sub=db.submitted[ni_][m.id];
+      const ng=needsGrading(ni_,m.id);
+      const pct=calcPct(ni_,m.id);
+      return `<button onclick="curMod='${m.id}';renderSupExam()" style="font-family:var(--f);font-size:12px;padding:11px 14px;border:none;background:${m.id===curMod?m.light:'transparent'};color:${m.id===curMod?m.color:'var(--g600)'};cursor:pointer;border-bottom:3px solid ${m.id===curMod?m.color:'transparent'};font-weight:${m.id===curMod?700:500};white-space:nowrap;display:flex;align-items:center;gap:6px">
+        ${m.label}
+        ${ng?`<span class="ng-badge">ตรวจ!</span>`:''}
+        ${sub&&!ng?`<span style="font-size:9px;padding:1px 6px;border-radius:8px;background:var(--acc-l);color:var(--acc);font-weight:700">${pct}%</span>`:''}
+        ${!sub?`<span style="font-size:9px;padding:1px 6px;border-radius:8px;background:var(--g100);color:var(--g400);font-weight:600">รอส่ง</span>`:''}
+      </button>`;
+    }).join('')}
+    </div>
+  </div>`;
+
+  const mod=getMod();
+  const sub=db.submitted[ni_][mod.id];
+
+  // Header
+  const mcqS=calcMcqScore(ni_,mod.id),saS=calcSaScore(ni_,mod.id),totS=mcqS+saS;
+  const maxT=maxTotalScore(mod.id),pct=calcPct(ni_,mod.id),res=getRes(ni_,mod.id);
+  const circ=2*Math.PI*22,off=circ-((pct||0)/100)*circ;
+  const sc=res==='pass'?'#0e9e6e':res==='fail'?'#c0392b':'#9aa3af';
+
+  html+=`<div class="ehcard">
+    <div class="eh-info">
+      <div class="eh-name">${NURSES[ni_]}</div>
+      <div class="eh-sub">${mod.label} · ${sub?'ส่งแล้ว':'ยังไม่ส่ง'}</div>
+    </div>
+    ${sub?`<div class="eh-stats">
+      <div class="estat"><div class="estat-v" style="color:var(--pri)">${mcqS}/${maxMcqScore(mod.id)}</div><div class="estat-l">ปรนัย</div></div>
+      <div class="estat"><div class="estat-v" style="color:var(--pur)">${saS}/${maxSaScore(mod.id)}</div><div class="estat-l">อัตนัย</div></div>
+      <div class="ring-w">
+        <svg width="52" height="52" viewBox="0 0 52 52">
+          <circle cx="26" cy="26" r="22" fill="none" stroke="#e4e8ed" stroke-width="5"/>
+          <circle cx="26" cy="26" r="22" fill="none" stroke="${sc}" stroke-width="5"
+            stroke-dasharray="${circ}" stroke-dashoffset="${off}" stroke-linecap="round" style="transition:stroke-dashoffset .5s"/>
+        </svg>
+        <div class="ring-c">${pct}%</div>
+      </div>
+      <div class="estat"><div class="rpill ${res}">${res==='pass'?'✅ ผ่าน':res==='fail'?'❌ ไม่ผ่าน':'⏳ ตรวจ'}</div><div class="estat-l" style="text-align:center;margin-top:4px">เกณฑ์ ≥${mod.pass}%</div></div>
+    </div>`:'<div style="font-size:13px;color:var(--g400)">⏳ พยาบาลยังไม่ส่ง</div>'}
+  </div>`;
+
+  if(!sub){ document.getElementById('supMain').innerHTML=html; renderSupSidebar(); return; }
+
+  let gi=0;
+  mod.sections.forEach((sec,si)=>{
+    const secQs=sec.questions;
+    html+=`<div class="qsec">
+      <div class="qsec-head"><div class="qsec-icon" style="background:${sec.color}">${sec.icon}</div>
+      <div class="qsec-title">${si+1}. ${sec.title}</div></div>
+      <div class="case-box"><div class="case-lbl">📋 สถานการณ์</div><div class="case-txt">${sec.case}</div></div>`;
+
+    secQs.forEach((q,qi)=>{
+      const gIdx=gi+qi;
+      html+=`<div class="q-item"><span class="q-type-badge ${q.type==='mcq'?'qtb-mcq':'qtb-sa'}">${q.type==='mcq'?'ปรนัย':'อัตนัย'}</span>
+        <div class="q-num-row"><div class="q-num">${gIdx+1}</div><div class="q-text">${q.q}</div></div>`;
+
+      if(q.type==='mcq'){
+        const uAns=db.mcqAns[ni_][mod.id][gIdx];
+        const keys=['ก','ข','ค','ง'];
+        html+=`<div class="q-opts">`;
+        q.opts.forEach((opt,oi)=>{
+          let cls='opt dis';
+          if(oi===q.ans) cls+=' show-ans';
+          if(uAns===oi&&oi!==q.ans) cls+=' wrong';
+          html+=`<div class="${cls}"><div class="opt-k">${keys[oi]}</div><div class="opt-txt">${opt}</div></div>`;
+        });
+        html+=`</div>`;
+        const correct=uAns===q.ans;
+        html+=`<div class="expl show">💡 <strong>เฉลย:</strong> ${keys[q.ans]}. ${q.opts[q.ans]}<br>
+          ${!correct&&uAns!==undefined?`<span style="color:var(--dan)">⚠️ ตอบ: ${keys[uAns]}. ${q.opts[uAns]}</span><br>`:''}
+          <span style="color:var(--g600)">${q.exp}</span></div>`;
+      } else {
+        const ans=db.saAns[ni_][mod.id][gIdx]||'';
+        const scored=db.saScores[ni_][mod.id][gIdx];
+        html+=`<div class="sa-submitted-wrap">
+          <div style="font-size:11px;font-weight:700;color:var(--g600);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em">คำตอบของพยาบาล</div>
+          <div class="sa-answer-box">${ans||'<span style="color:var(--g300);font-style:italic">ไม่ได้ตอบ</span>'}</div>
+          <div class="sa-model-box"><div class="sa-model-lbl">✅ เฉลย / แนวคำตอบที่ถูกต้อง</div>${q.model.replace(/\n/g,'<br>')}</div>
+        </div>
+        <div class="sup-score-wrap">
+          <div class="sup-score-label">ให้คะแนน (เต็ม ${q.maxScore}):</div>
+          <div class="sup-score-btns">
+            ${Array.from({length:q.maxScore+1},(_,k)=>`<button class="ssb ${String(scored)===String(k)?'active':''}" onclick="scoreSA(${ni_},'${mod.id}',${gIdx},${k})">${k}</button>`).join('')}
+          </div>
+          <div class="sup-score-note">คะแนนที่เลือก: <strong>${scored!==undefined&&scored!==''?scored:'ยังไม่ได้ให้คะแนน'}</strong></div>
+        </div>`;
+      }
+      html+=`</div>`;
+    });
+
+    gi+=secQs.length;
+    html+=`</div>`;
+  });
+
+  // nav
+  html+=`<div class="sub-card"><div class="sub-row">
+    <button class="sbtn" onclick="prevNurse()" ${ni_===0?'disabled':''}>← ก่อนหน้า</button>
+    <span style="font-size:12px;color:var(--g400)">พยาบาลที่ ${ni_+1}/${NURSES.length}</span>
+    <button class="sbtn blue" onclick="nextNurse()">ถัดไป →</button>
+  </div></div>`;
+
+  document.getElementById('supMain').innerHTML=html;
+  renderSupSidebar();
+}
+
+function scoreSA(ni_,mid,gi,score){
+  if(!db.saScores[ni_][mid]) db.saScores[ni_][mid]={};
+  db.saScores[ni_][mid][gi]=score; sv();
+  toast(`✅ ให้ ${score} คะแนน`);
+  renderSupExam();
+}
+
+function prevNurse(){ if(ni>0){ni--;renderSupSidebar();renderSupExam();} }
+function nextNurse(){ if(ni<NURSES.length-1){ni++;renderSupSidebar();renderSupExam();} }
+
+/* ══ OVERVIEW ══ */
+function renderOverview(){
+  const modColors={efm:'#1a5f8a',pph:'#be185d',nrp:'#0891b2',ethics:'#6c3fc5'};
+  const passC=NURSES.filter((_,i)=>ovRes(i)==='pass').length;
+  const failC=NURSES.filter((_,i)=>ovRes(i)==='fail').length;
+  const pendC=NURSES.length-passC-failC;
+  const ngC=NURSES.filter((_,i)=>anyNeedsGrading(i)).length;
+
+  let html=`<div class="ov-card">
+    <div class="ov-head">
+      <div><h2>📊 ภาพรวมผลการทดสอบทั้งหมด</h2>
+      <div class="ov-sub">ผ่าน ${passC} · ไม่ผ่าน ${failC} · รอผล ${pendC} · รอตรวจอัตนัย ${ngC} คน · เกณฑ์ผ่าน ≥70%</div></div>
+      <button class="hbtn solid" onclick="exportCSV()" style="font-size:11px;color:var(--pri)">📥 Export CSV</button>
+    </div>
+    <div style="overflow-x:auto"><table class="ov-table">
+      <thead><tr><th>พยาบาล</th>
+        ${MODULES.map(m=>`<th style="text-align:center" colspan="2">${m.label}</th>`).join('')}
+        <th>รวม</th><th>ผล</th><th>รอตรวจ</th><th></th>
+      </tr>
+      <tr><th></th>${MODULES.map(()=>`<th style="font-size:9px">ปรนัย</th><th style="font-size:9px">รวม%</th>`).join('')}<th></th><th></th><th></th><th></th></tr>
+      </thead><tbody>`;
+
+  NURSES.forEach((n,i)=>{
+    const res=ovRes(i),pct=ovPct(i),ng=anyNeedsGrading(i);
+    html+=`<tr>
+      <td><div class="nc"><div class="oa ${res}">${getInitials(n)}</div><span style="font-size:11px">${n}</span></div></td>
+      ${MODULES.map(m=>{
+        const sub=db.submitted[i][m.id];
+        const mcqS=calcMcqScore(i,m.id),maxM=maxMcqScore(m.id);
+        const p=calcPct(i,m.id),r=getRes(i,m.id);
+        const fc=r==='pass'?'fp':r==='fail'?'ff':'fn';
+        return `<td style="text-align:center;font-size:11px">
+          ${sub?`<span style="font-weight:600;color:${modColors[m.id]}">${mcqS}/${maxM}</span>`:'—'}
+        </td>
+        <td style="text-align:center">
+          ${sub?`<div class="pbw" style="max-width:70px;margin:auto">
+            <div class="pbt"><div class="pbf ${fc}" style="width:${p||0}%"></div></div>
+            <span class="ptxt" style="color:${modColors[m.id]}">${p!==null?p+'%':'?'}</span>
+          </div>`:'<span style="font-size:10px;color:var(--g300)">รอส่ง</span>'}
+        </td>`;
+      }).join('')}
+      <td style="font-weight:700;font-size:13px;color:${res==='pass'?'var(--acc)':res==='fail'?'var(--dan)':'var(--g400)'}">${pct!==null?pct+'%':'—'}</td>
+      <td><span class="bres ${res}">${res==='pass'?'ผ่าน':res==='fail'?'ไม่ผ่าน':'รอผล'}</span></td>
+      <td>${ng?`<span class="ng-badge">⚠️ ตรวจ</span>`:''}</td>
+      <td><button class="gto" onclick="selNurse(${i});setView('ind')">ดู →</button></td>
+    </tr>`;
+  });
+
+  html+=`</tbody></table></div></div>
+
+  <div class="ov-card"><div class="ov-head"><div>
+    <h2>📋 Item Analysis — ข้อที่ตอบผิดบ่อย (ปรนัย)</h2>
+    <div class="ov-sub">เรียงจากผิดมากไปน้อย</div>
+  </div></div><div style="padding:14px 18px">`;
+
+  MODULES.forEach(mod=>{
+    const qs=allQs(mod).filter(q=>q.type==='mcq');
+    const items=qs.map(q=>{
+      let wrong=0,ans_count=0;
+      NURSES.forEach((_,i)=>{ if(!db.submitted[i][mod.id])return; const a=db.mcqAns[i][mod.id][q.gi]; if(a!==undefined){ans_count++;if(a!==q.ans)wrong++;} });
+      return {...q,wrong,ans_count,pctWrong:ans_count?Math.round(wrong/ans_count*100):0};
+    }).filter(x=>x.ans_count>0).sort((a,b)=>b.pctWrong-a.pctWrong).slice(0,4);
+    if(!items.length)return;
+    const keys=['ก','ข','ค','ง'];
+    html+=`<div style="margin-bottom:14px"><div style="font-size:12px;font-weight:700;color:${mod.color};margin-bottom:7px">${mod.label}</div>`;
+    items.forEach((item,i)=>{
+      html+=`<div style="padding:9px 12px;background:var(--g50);border-radius:8px;margin-bottom:6px;border-left:3px solid ${item.pctWrong>=50?'var(--dan)':item.pctWrong>=30?'var(--war)':'var(--acc)'}">
+        <div style="font-size:11px;font-weight:500;margin-bottom:3px">${i+1}. ${item.q}</div>
+        <div style="font-size:11px;color:var(--g600)">ผิด ${item.wrong}/${item.ans_count} คน (${item.pctWrong}%) · เฉลย: ${keys[item.ans]}. ${item.opts[item.ans]}</div>
+        <div style="font-size:10px;color:var(--g500,var(--g600));margin-top:2px">${item.exp}</div>
+      </div>`;
+    });
+    html+=`</div>`;
+  });
+
+  html+=`</div></div>`;
+  document.getElementById('supMain').innerHTML=html;
+  renderSupSidebar();
+}
+
+function exportCSV(){
+  const headers=['ลำดับ','ชื่อ-สกุล',...MODULES.flatMap(m=>[m.label+' ปรนัย',m.label+' อัตนัย',m.label+' รวม%',m.label+' ผล']),'รวมทั้งหมด%','ผลรวม'];
+  const rows=NURSES.map((n,i)=>{
+    const cols=MODULES.flatMap(m=>{
+      const sub=db.submitted[i][m.id];
+      return [sub?`${calcMcqScore(i,m.id)}/${maxMcqScore(m.id)}`:'—',
+              sub?`${calcSaScore(i,m.id)}/${maxSaScore(m.id)}`:'—',
+              calcPct(i,m.id)!==null?calcPct(i,m.id)+'%':'—',
+              getRes(i,m.id)==='pass'?'ผ่าน':getRes(i,m.id)==='fail'?'ไม่ผ่าน':'รอผล'];
+    });
+    const op=ovPct(i),or_=ovRes(i);
+    return [i+1,n,...cols,op!==null?op+'%':'—',or_==='pass'?'ผ่าน':or_==='fail'?'ไม่ผ่าน':'รอผล'].join(',');
+  });
+  const csv='\uFEFF'+[headers.join(','),...rows].join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='results_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+}
+
+/* ══ INIT ══ */
+document.addEventListener('DOMContentLoaded', function() {
+  const ns=document.getElementById('nurseSelect');
+  if(ns) NURSES.forEach((n,i)=>ns.add(new Option(n,i)));
+});
+</script>
+</body>
+</html>
